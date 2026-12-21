@@ -1,5 +1,12 @@
 # Pre-submission checks
 
+## Container verification · 1.14.4
+
+On 2026-12-21 the [release run](https://github.com/alexalexandrow/odobot/actions/runs/50847827852)
+passed. The signed index matched both aliases, all seven download checksums
+matched and both inventories listed stable SQLite 3.54.1-r1. See the
+[verification commands](container-maintenance.md#verify-a-release).
+
 ## Container verification · 1.14.3
 
 On 2026-12-19 the [release run](https://github.com/alexalexandrow/odobot/actions/runs/50477988588)
