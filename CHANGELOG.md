@@ -8,6 +8,15 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.14.4] - 2026-12-21
+
+### Changed
+
+- Update Hypothesis from 6.170.44 to 6.177.1 and Ruff from 0.17.7 to 0.17.8 in [Dependabot PR #7](https://github.com/alexalexandrow/odobot/pull/7). Both tools are development dependencies.
+- Use patched SQLite from Alpine 3.25 stable on both platforms. ARM64 moves from 3.55.0-r0 to 3.54.1-r1. The minimum package version check remains in place. No database schema or deployment settings changed.
+
+[Compare with 1.14.3](https://github.com/alexalexandrow/odobot/compare/v1.14.3...v1.14.4)
+
 ## [1.14.3] - 2026-12-19
 
 ### Changed
@@ -1310,7 +1319,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.14.3...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.14.4...main
+[1.14.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.4
 [1.14.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.3
 [1.14.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.2
 [1.14.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.1

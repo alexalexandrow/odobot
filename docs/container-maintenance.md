@@ -35,11 +35,10 @@ time zones and APK inventory. The final image starts from scratch. BusyBox,
 its shell, ssl_client, apk, pip and uv stay out. Use an explicit Python command
 such as `docker compose exec odobot python -m bot.health` for diagnostics.
 
-The stable SQLite package must reach 3.54.1-r1. When a mirror still serves
-an older package, the build requests only signed `sqlite-libs=3.55.0-r0`
-from Alpine edge. This temporary fallback was needed for ARM64. Remove it
-once both stable indexes supply the fix. If the pin disappears first, review
-the signed packages and rebuild. Keep the severity gate enabled.
+As of v1.14.4 both platforms use Alpine 3.25 stable packages. The build
+requires at least `sqlite-libs=3.54.1-r1` and stops if a mirror is behind.
+ARM64 previously used 3.55.0-r0 from edge. Before upgrading, make a
+[backup](backup-restore.md) and keep the previous image available for rollback.
 
 [Runtime checks](../.github/scripts/runtime_probe.py) run offline with a
 read-only root, no capabilities and disposable temporary storage. The checks

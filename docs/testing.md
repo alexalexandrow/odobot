@@ -18,11 +18,16 @@ branch coverage. Live Telegram and NAS checks remain separate.
 
 | Version | Local tests | Statement coverage | Branch coverage |
 | --- | ---: | ---: | ---: |
+| 1.14.4 | 830 | 3,306 / 3,306 | 854 / 854 |
 | 1.14.3 | 830 | 3,306 / 3,306 | 854 / 854 |
 | 1.13.14 | 828 | 3,306 / 3,306 | 854 / 854 |
 | 1.13.11 | 828 | 3,306 / 3,306 | 854 / 854 |
 | 1.13.0 | 823 | 3,306 / 3,306 | 854 / 854 |
 | 1.11.8 | 602 | 3,236 / 3,236 | 830 / 830 |
+
+On 2026-12-21 the ARM64 upgrade probe used the published v1.14.3 image
+and a local v1.14.4 build under QEMU. The synthetic SQLite profile passed
+upgrade, rollback and restore with schema revision 1.
 
 The 1.13.0 run on 2026-12-16 measured the `bot/` package with four
 excluded lines. Test counts include parametrized cases. Report a fresh

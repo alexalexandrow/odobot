@@ -26,7 +26,7 @@ services:
           create_host_path: false
 
     # Container defaults. Health checks are inherited from the image.
-    image: ghcr.io/alexalexandrow/odobot:v1.14.3
+    image: ghcr.io/alexalexandrow/odobot:v1.14.4
     restart: unless-stopped
     user: "10001:10001"
     read_only: true

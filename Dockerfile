@@ -11,11 +11,6 @@ RUN set -eu; \
     libs="$(apk info -R .python-rundeps | grep '^so:')"; \
     apk --root /runtime --initdb --no-cache --no-scripts add \
         alpine-release ca-certificates-bundle tzdata $libs; \
-    # Some 3.25 mirrors still serve the pre-fix ARM64 package.
-    if ! apk --root /runtime info -e 'sqlite-libs>=3.54.1-r1'; then \
-        echo '@fix https://dl-cdn.alpinelinux.org/alpine/edge/main' >> /runtime/etc/apk/repositories; \
-        apk --root /runtime --no-cache --no-scripts add 'sqlite-libs@fix=3.55.0-r0'; \
-    fi; \
     apk --root /runtime info -e 'sqlite-libs>=3.54.1-r1'; \
     rm -f /runtime/etc/apk/repositories; \
     rm -rf /usr/local/lib/python3.15/site-packages/pip* /usr/local/bin/pip*; \
