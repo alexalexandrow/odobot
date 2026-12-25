@@ -10,10 +10,14 @@ and server revision `b515838b`. Verify routes on the installed server before rol
   mileage and cost. Adding a write would also require queue migration,
   reconciliation and a matching permission test.
 - [Taxes](https://github.com/hargata/lubelog/blob/b515838bf084d5c26a759b1d33ed476df6d93db8/Controllers/API/TaxController.cs)
-  support `/history tax` without requiring mileage. Expense totals across
-  taxes, upgrades and supplies need a policy for costs already assigned to
-  repairs. Keep reports and exports scoped to fuel and maintenance until
-  linked expenses can be reconciled.
+  support `/history tax` without requiring mileage.
+- `/report costs` sums each vehicle ledger’s recorded cost once per row.
+  Supply quantity is not a multiplier. The API does not provide a reliable
+  cross-ledger key to reconcile supplies with repair bills. The report warns
+  about possible overlap. The optional `/api/vehicle/inspectionrecords` route
+  is not present in every server version. A failed read leaves that category
+  unavailable. The all-time purchase price comes from the matching vehicle’s
+  `purchasePrice` in `/api/vehicles`.
 - Attachments appear in record metadata. The
   [temporary file API](https://github.com/hargata/lubelog/blob/b515838bf084d5c26a759b1d33ed476df6d93db8/Controllers/APIController.cs)
   alone does not establish ownership. Leave files in LubeLogger pending a

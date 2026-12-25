@@ -28,6 +28,8 @@ class Vehicle(BaseModel):
     make: str = ""
     model: str = ""
     license_plate: str = Field(default="", alias="licensePlate")
+    purchase_price: object = Field(default=None, alias="purchasePrice")
+    purchase_date: object = Field(default=None, alias="purchaseDate")
 
     @property
     def display_name(self) -> str:

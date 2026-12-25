@@ -164,3 +164,30 @@ def monthly(rows: list[Entry]) -> dict[tuple[str, str], dict[str, Decimal]]:
             month = row.day.isoformat()[:7]
             series[month] = series.get(month, Decimal(0)) + row.cost
     return groups
+
+
+def expense_months(key: str, purchase: str, first: date, today: date) -> int:
+    """Count calendar months including the current partial month and idle months."""
+    if key:
+        if len(key) == 7:
+            return 1
+        return today.month if key == str(today.year) else 12
+    try:
+        start = date.fromisoformat(purchase.split("T")[0])
+    except ValueError:
+        start = first
+    start = min(start, first)
+    return max(1, (today.year - start.year) * 12 + today.month - start.month + 1)
+
+
+def travelled_km(rows: list[Entry]) -> Decimal | None:
+    readings = sorted((r.day, r.mileage, r.units.distance) for r in rows if r.mileage is not None)
+    if len(readings) < 2:
+        return None
+    unit = readings[0][2]
+    if any(u != unit for _, _, u in readings) or unit not in ("km", "mi"):
+        return None
+    if any(b[1] < a[1] for a, b in zip(readings, readings[1:], strict=False)):
+        return None
+    distance = readings[-1][1] - readings[0][1]
+    return distance * (Decimal("1.609344") if unit == "mi" else 1) or None

@@ -2,6 +2,7 @@
 
 from io import BytesIO
 from pathlib import Path
+from textwrap import wrap
 
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
@@ -68,7 +69,7 @@ def pdf_report(
         return 692
 
     y = header()
-    for line in summary:
+    for line in (part for item in summary for part in wrap(item, 76, break_long_words=False)):
         if y < 90:
             page.showPage()
             y = header()

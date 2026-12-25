@@ -1,6 +1,6 @@
 services:
   odobot:
-    image: ghcr.io/alexalexandrow/odobot:v1.14.4
+    image: ghcr.io/alexalexandrow/odobot:v1.15.0
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     read_only: true

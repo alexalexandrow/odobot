@@ -418,7 +418,7 @@ class TestHealthCheck:
             assert await client.health_check() is False
 
 
-@pytest.mark.parametrize("kind", ["repair", "tax"])
+@pytest.mark.parametrize("kind", ["repair", "tax", "upgrade", "supply", "inspection"])
 async def test_extra_history(client: LubeLoggerClient, kind: str) -> None:
     with patch.object(client, "_request", new_callable=AsyncMock) as call:
         call.return_value = httpx.Response(200, json=[])

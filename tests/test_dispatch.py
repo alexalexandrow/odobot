@@ -1129,3 +1129,108 @@ async def test_localized_validation(app: Application, lang: str) -> None:
     assert get_text("invalid_odometer", lang) in result["text"]
     assert app.user_data[10]["fuel_date"] == "2024-02-29"
     app.bot_data["lubelogger_client"].add_gas_record.assert_not_awaited()
+
+
+async def test_vehicle_costs(app: Application) -> None:
+    from bot.models.responses import Vehicle
+
+    client = app.bot_data["lubelogger_client"]
+    client.get_vehicles.return_value = [
+        Vehicle(id=8, purchasePrice=999),
+        Vehicle(id=5, purchasePrice="100,50"),
+    ]
+    client.history.side_effect = lambda vehicle, kind: [
+        {"date": "2026-03-01", "cost": "2.50"},
+        {"vehicleId": 8, "date": "2026-03-01", "cost": 999},
+    ]
+    text = (await send(app, "/report costs"))["text"]
+    for category in (
+        "Fuel",
+        "Maintenance",
+        "Repairs",
+        "Upgrades",
+        "Supplies",
+        "Taxes",
+        "Inspections",
+    ):
+        assert f"{category} · € 2.50" in text
+    assert "Recorded expenses · € 17.50" in text
+    assert "Purchase price · € 100.50" in text
+    assert "With purchase · € 118.00" in text
+    assert "999" not in text
+    assert "No records" in (await send(app, "/report costs 2025"))["text"]
+    client.get_vehicles.assert_awaited_once()
+
+
+async def test_partial_costs(app: Application) -> None:
+    from bot.exceptions import LubeLoggerApiError
+
+    client = app.bot_data["lubelogger_client"]
+
+    def records(vehicle: int, kind: str) -> list[dict[str, object]]:
+        if kind == "inspection":
+            raise LubeLoggerApiError(404, "private")
+        return [
+            {"date": "2026-01-01", "cost": value, "currency": currency}
+            for value, currency in [(1, "USD"), (2, "€"), (None, "€")]
+        ]
+
+    client.history.side_effect = records
+    client.get_vehicles.return_value = []
+    text = (await send(app, "/report costs"))["text"]
+    assert "Inspections · Unavailable" in text and "private" not in text
+    assert "Recorded expenses · USD 6.00" in text and "Recorded expenses · € 12.00" in text
+    assert "Excluded missing or invalid costs · 6" in text
+    assert "Purchase price · Unavailable" in text
+    client.get_vehicles.side_effect = LubeLoggerApiError(403, "private")
+    assert "Purchase price · Unavailable" in (await send(app, "/report costs"))["text"]
+    text = (await send(app, "/report costs 2026-01"))["text"]
+    assert "Purchase price" not in text and "USD 6.00" in text
+
+
+async def test_costs_skip_bad_row(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.side_effect = lambda vehicle, kind: (
+        [{"date": "bad", "cost": 100}, {"date": "2026-01-03", "cost": 10}]
+        if kind == "service"
+        else []
+    )
+    text = (await send(app, "/report costs 2026"))["text"]
+    assert "Recorded expenses · € 10.00" in text
+    assert "Excluded missing or invalid costs · 1" in text
+
+
+async def test_cost_metrics_and_pdf(app: Application, monkeypatch: pytest.MonkeyPatch) -> None:
+    from datetime import date
+
+    from bot.exceptions import LubeLoggerApiError
+    from bot.i18n import get_text
+    from bot.models.responses import Vehicle
+
+    monkeypatch.setattr("bot.handlers.report.record_today", lambda: date(2026, 3, 10))
+    client = app.bot_data["lubelogger_client"]
+    client.get_vehicles.return_value = [Vehicle(id=5, purchasePrice=900, purchaseDate="2026-01-21")]
+    items = {
+        "odo": [{"date": "2026-02-01", "odometer": 200}, {"date": "2026-02-25", "odometer": 800}],
+        "service": [{"date": "2026-02-21", "cost": 120}],
+    }
+
+    def records(vehicle: int, kind: str) -> list[dict[str, object]]:
+        if kind == "odo" and kind not in items:
+            raise LubeLoggerApiError(404, "missing")
+        return items.get(kind, [])
+
+    client.history.side_effect = records
+    text = (await send(app, "/report costs"))["text"]
+    assert "Monthly incl. purchase (3) · € 340.00" in text
+    assert "Running costs per month (3) · € 40.00" in text
+    assert "Running costs per km (600.0 km) · € 0.200" in text
+    assert (await send(app, "/report costs pdf 2026-02"))["protect_content"]
+    del items["odo"]
+    assert "per km · Unavailable" in (await send(app, "/report costs 2026"))["text"]
+    monkeypatch.setattr("bot.handlers.report.pdf_report", too_big_pdf)
+    assert (await send(app, "/report costs pdf"))["text"] == get_text("export_limit", "en")
+
+
+def too_big_pdf(*args: object) -> None:
+    raise OverflowError

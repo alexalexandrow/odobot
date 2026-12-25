@@ -124,3 +124,23 @@ def test_metadata_boundaries() -> None:
     for label in (" ", "abc\ndef", "x" * 17):
         with pytest.raises(ValueError, match="Invalid unit"):
             entry(10, distanceUnit=label)
+
+
+def test_cost_denominators() -> None:
+    from datetime import date
+
+    from bot.services.analytics import expense_months, travelled_km
+
+    today = date(2026, 3, 10)
+    assert expense_months("", "2025-12-01", today, today) == 4
+    assert expense_months("", "", today, today) == 1
+    assert expense_months("2026", "", today, today) == 3
+    assert expense_months("2025", "", today, today) == 12
+    assert expense_months("2026-03", "", today, today) == 1
+    assert travelled_km([entry(120), entry(100)]) == 20
+    assert travelled_km([entry(100), entry(100)]) is None
+    assert travelled_km([entry(110), entry(10, date="2026-02-01")]) is None
+    assert travelled_km([entry(100), entry(120, distanceUnit="mi")]) is None
+    assert travelled_km([entry(0, distanceUnit="mi"), entry(1, distanceUnit="mi")]) == Decimal(
+        "1.609344"
+    )

@@ -230,6 +230,9 @@ class LubeLoggerClient:
             "service": "service",
             "odo": "odometer",
             "repair": "repair",
+            "upgrade": "upgrade",
+            "supply": "supply",
+            "inspection": "inspection",
             "tax": "tax",
         }[kind]
         return await self._records(vehicle_id, endpoint)

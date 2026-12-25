@@ -83,7 +83,7 @@ In private chats, all data-entry commands also work without arguments — the bo
 ### History and costs
 
 Use `/history repair` or `/history tax` for private, read-only repair and tax
-history. Reports and exports still cover fuel and maintenance. See
+history. The default report and exports cover fuel and maintenance. See
 [integration decisions](integrations.md) for expense and file handling.
 
 In a private chat, send `/history service 2` for the second page of maintenance
@@ -95,6 +95,22 @@ sets the baseline. A missed purchase or meter reset breaks the interval.
 Fuel cost per distance uses only complete intervals with known costs. Explicit
 currency and unit labels stay separate. Where the server omits them the bot
 assumes your display labels, so verify them before interpreting results.
+
+### Vehicle expenses
+
+Send `/report costs` privately for the selected vehicle. The report sums fuel,
+maintenance, repairs, upgrades, supplies, taxes and inspections when available.
+Use `/report costs 2026` or `/report costs 2026-03` to limit the period.
+For two permitted vehicles, try `/report compare 8 costs 2026`.
+
+The all-time report shows a positive profile purchase price separately and
+adds it once to expenses in your configured currency. Other currencies stay
+separate. Period reports exclude the purchase. Missing categories are marked
+unavailable and invalid rows are counted separately. Empty categories are
+omitted. A supply already included in a repair bill may appear twice.
+Plans and reminders are excluded.
+
+### Fuel and maintenance
 
 Use `/report 2026-03` for March or `/report 2026` for a calendar year.
 Both ends of each full-tank interval must fall inside the requested period.

@@ -8,6 +8,17 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-25
+
+### Added
+
+- Use `/report costs` for vehicle expenses by category and currency. Add a year or month to filter records.
+- Show the profile purchase price and monthly ownership average in all-time reports. Running costs per month and kilometre exclude the purchase.
+- Generate a protected financial PDF with monthly charts via `/report costs pdf` in private chats. All eight languages are supported.
+- Mark unavailable ledgers and warn about supplies already included in other costs. No storage migration or new settings are required.
+
+[Compare with 1.14.4](https://github.com/alexalexandrow/odobot/compare/v1.14.4...v1.15.0)
+
 ## [1.14.4] - 2026-12-21
 
 ### Changed
@@ -1319,7 +1330,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.14.4...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.0...main
+[1.15.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.0
 [1.14.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.4
 [1.14.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.3
 [1.14.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.2
