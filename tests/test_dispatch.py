@@ -1287,3 +1287,12 @@ async def test_cost_shares_per_currency(app: Application) -> None:
     assert "Fuel · € 30.00 · 30.0%" in text
     assert "Fuel · USD 5.00 · 100.0%" in text
     assert "Repairs · GBP 0.00 ·" not in text
+
+
+async def test_cost_chart(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.side_effect = lambda v, k: (
+        [{"date": "2026-03-01", "cost": 10}] if k in ("fuel", "repair") else []
+    )
+    text = (await send(app, "/report costs chart 2026"))["text"]
+    assert "2026-03  " + "█" * 12 + "  20.00" in text

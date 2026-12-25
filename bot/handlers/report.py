@@ -22,6 +22,7 @@ from bot.services.analytics import (
     fuel_per_distance,
     history,
     monthly,
+    monthly_expenses,
     parse_entry,
     period_key,
     select_period,
@@ -191,10 +192,14 @@ def summary(rows: list[Entry], lang: str) -> list[str]:
     return parts or [get_text("report_empty", lang)]
 
 
-def chart(rows: list[Entry], lang: str) -> list[str]:
+def chart(rows: list[Entry], lang: str, aggregate: bool = False) -> list[str]:
     parts = [get_text("report_chart", lang)]
-    for (kind, currency), values in sorted(monthly(rows).items()):
-        parts.append(f"{get_text('hist_' + kind, lang)} · {currency}")
+    for (kind, currency), values in sorted(
+        (monthly_expenses(rows) if aggregate else monthly(rows)).items()
+    ):
+        parts.append(
+            f"{get_text('cost_total' if aggregate else 'hist_' + kind, lang)} · {currency}"
+        )
         peak = max(values.values())
         for month, value in sorted(values.items()):
             length = max(1, round(value / peak * 12)) if value else 0
@@ -239,7 +244,7 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     pdf = costs and args[:1] == ["pdf"]
     if pdf:
         args = args[1:]
-    plot = not costs and args[:1] == ["chart"]
+    plot = not pdf and args[:1] == ["chart"]
     key = period_key((args[1:] or [str(record_today().year)]) if plot else args)
     if key is None or (pdf and len(vehicles) > 1):
         await show(update, get_text("report_use", lang), lang)
@@ -255,9 +260,11 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
                 title = profile.label() + " · " + title.partition(" · ")[2]
             if costs:
                 lines, ledger = await cost_lines(context, target, key, lang, profile)
+                if plot:
+                    lines.extend(chart(ledger, lang, aggregate=True))
                 if pdf:
                     data = await asyncio.to_thread(
-                        pdf_report, ledger, target, key, lang, lines, profile
+                        pdf_report, ledger, target, key, lang, lines, profile, True
                     )
                     await update.message.reply_document(
                         data, filename=f"costs-{target}-{key or 'all'}.pdf", protect_content=True

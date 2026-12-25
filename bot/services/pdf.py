@@ -12,7 +12,7 @@ from reportlab.pdfgen.canvas import Canvas
 from bot.i18n import get_text
 from bot.models.responses import Vehicle
 from bot.regional import display_date, number
-from bot.services.analytics import Entry, monthly
+from bot.services.analytics import Entry, monthly, monthly_expenses
 
 
 def pdf_report(
@@ -22,6 +22,7 @@ def pdf_report(
     lang: str,
     summary: list[str],
     profile: Vehicle | None = None,
+    financial: bool = False,
 ) -> bytes:
     buffer = BytesIO()
     fonts = Path(__file__).resolve().parents[1] / "fonts"
@@ -98,7 +99,9 @@ def pdf_report(
                 muted,
             )
         y -= 25
-    for (kind, currency), values in sorted(monthly(rows).items()):
+    series = monthly_expenses(rows) if financial else {}
+    series.update(sorted(monthly(rows).items()))
+    for (kind, currency), values in series.items():
         # Keep a category on one page whenever it fits on a fresh page.
         if y < 130 + 17 * min(len(values) - 1, 33):
             page.showPage()
@@ -111,7 +114,16 @@ def pdf_report(
                 i = 0
             if i == 0:
                 y -= 14
-                label(40, y, get_text("hist_" + kind, lang) + "  /  " + currency, 12, teal, True)
+                label(
+                    40,
+                    y,
+                    get_text("cost_total" if kind == "total" else "hist_" + kind, lang)
+                    + "  /  "
+                    + currency,
+                    12,
+                    teal,
+                    True,
+                )
                 y -= 28
             label(40, y, display_date(month, lang), 10, muted)
             page.setFillColor("#E8F0F6")

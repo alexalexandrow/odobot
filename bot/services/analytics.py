@@ -191,3 +191,12 @@ def travelled_km(rows: list[Entry]) -> Decimal | None:
         return None
     distance = readings[-1][1] - readings[0][1]
     return distance * (Decimal("1.609344") if unit == "mi" else 1) or None
+
+
+def monthly_expenses(rows: list[Entry]) -> dict[tuple[str, str], dict[str, Decimal]]:
+    result: dict[tuple[str, str], dict[str, Decimal]] = {}
+    for (_, currency), values in monthly(rows).items():
+        series = result.setdefault(("total", currency), {})
+        for month, value in values.items():
+            series[month] = series.get(month, Decimal(0)) + value
+    return result
