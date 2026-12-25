@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.15.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.3).**
+**Released through [v1.15.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.4).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -473,6 +473,8 @@ monthly ownership averages, running costs per kilometre and private PDF reports.
 - [1.15.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.2) Identify vehicles by name and registration in private reports, PDFs, history, cards, selectors and notifications. Keep plates out of group replies.
 
 - [1.15.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.3) Show category shares within each currency, excluding the purchase price and avoiding undefined shares for zero totals.
+
+- [1.15.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.4) Align financial amounts, highlight totals and keep short category charts together across PDF pages.
 
 ## v2.0.x · TrueNAS Community catalog
 

@@ -69,3 +69,12 @@ def test_pdf_page_limits() -> None:
     assert len(re.findall(rb"/Type\s*/Page\b", data)) == 2
     with pytest.raises(OverflowError):
         pdf_report([], 5, "", "en", ["line"] * 2501)
+
+
+def test_pdf_category_pagination() -> None:
+    import re
+
+    rows = [entry(i, date=f"{2020 + i // 12}-{1 + i % 12:02d}-01") for i in range(60)]
+    for subset, pages in [(rows[:6], 2), (rows, 3)]:
+        data = pdf_report(subset, 5, "", "en", ["Recorded expenses · € 5"] * 21)
+        assert len(re.findall(rb"/Type\s*/Page\b", data)) == pages

@@ -81,15 +81,28 @@ def pdf_report(
         if y < 90:
             page.showPage()
             y = header()
-        size = min(
-            12,
-            510
-            * 12
-            / max(1, pdfmetrics.stringWidth(line.replace("₽", "RUB"), "DejaVuSans-Bold", 12)),
-        )
-        label(40, y, line, size, navy, True)
+        key, separator, value = line.partition(" · ")
+        strong = key in {get_text("cost_total", lang), get_text("cost_combined", lang)}
+        if separator:
+            page.setFillColor("#CEF4EB" if strong else "#F1F6FA")
+            page.roundRect(40, y - 7, 515, 23, 3, stroke=0, fill=1)
+            for x, text, width, right in ((49, key, 275, False), (546, value, 212, True)):
+                size = min(11, width / max(1, pdfmetrics.stringWidth(text, "DejaVuSans-Bold", 1)))
+                label(x, y, text, size, teal if strong else navy, strong or right, right)
+        else:
+            label(
+                41,
+                y,
+                line,
+                min(10, 510 / max(1, pdfmetrics.stringWidth(line, "DejaVuSans", 1))),
+                muted,
+            )
         y -= 25
     for (kind, currency), values in sorted(monthly(rows).items()):
+        # Keep a category on one page whenever it fits on a fresh page.
+        if y < 130 + 17 * min(len(values) - 1, 33):
+            page.showPage()
+            y = header()
         peak = max(values.values())
         for i, (month, value) in enumerate(sorted(values.items())):
             if y < (130 if i == 0 else 76):
