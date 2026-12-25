@@ -1,5 +1,16 @@
 # Pre-submission checks
 
+## Installed version · 1.15.9
+
+On 2026-12-25 the [release workflow](https://github.com/alexalexandrow/odobot/actions/runs/51834593582)
+passed. Both published images returned `v1.15.9` from their local release
+metadata without network access. The signed index matched `latest` and `v1`.
+All seven checksums matched for each release from 1.15.1 through 1.15.9.
+
+After 1.15.8 there were no open PRs. The Pillow advisory below remained
+open. Version 13.1.0 is listed as patched, while PyPI still served 13.0.0.
+Live NAS verification remains pending.
+
 ## Financial reports · 1.15.0
 
 On 2026-12-25 the [release workflow](https://github.com/alexalexandrow/odobot/actions/runs/51817053927)

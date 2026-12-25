@@ -15,6 +15,10 @@ server, logs and backups.
 | Deployment settings | Telegram token, server URL, credentials and access lists | Operators with access to the environment, Compose files or NAS configuration |
 
 A private report is generated in memory and sent through Telegram.
+Private reports, PDFs, vehicle cards, history, selectors and notifications
+can include the registration plate from the vehicle profile. Group selectors
+omit the plate field. Check vehicle names and redact screenshots before sharing.
+
 A downloaded CSV, PDF or settings restore command can outlive the bot.
 Avoid putting personal information in service descriptions. Group replies
 are visible to other members even when only one member can issue commands.

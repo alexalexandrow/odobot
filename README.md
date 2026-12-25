@@ -97,7 +97,11 @@ a draft and `/queue` to check delivery.
 Review the [environment variables and defaults](docs/configuration.md#environment-variables)
 and [group access rules](docs/configuration.md#family-and-vehicle-access).
 Send [`/report costs`](docs/commands.md#vehicle-expenses) privately for spending by category, purchase price, monthly averages and running costs per kilometre.
-Use [`/report costs pdf`](docs/commands.md#financial-pdf) for a PDF with monthly charts.
+Use [`/report costs pdf`](docs/commands.md#financial-pdf) for monthly charts and category shares.
+Compare two years with `/report costs compare 2025 2026`.
+
+After updating, send `/start` privately or reopen the main menu. The footer
+shows the installed version, for example **OdoBot v1.15.9**, even offline from GitHub.
 
 Use `/lang` for replies, reports and buttons in [eight languages](docs/localization.md).
 

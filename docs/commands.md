@@ -103,6 +103,19 @@ maintenance, repairs, upgrades, supplies, taxes and inspections when available.
 Use `/report costs 2026` or `/report costs 2026-03` to limit the period.
 For two permitted vehicles, try `/report compare 8 costs 2026`.
 
+| Command | Result |
+| --- | --- |
+| `/report costs chart 2026` | Monthly totals by currency for the selected year. Defaults to the current year. |
+| `/report costs compare 2025 2026` | Two calendar years for the active vehicle |
+| `/report costs compare 2026-10 2026-11` | Two calendar months for the active vehicle |
+
+Comparisons show the first amount, the second amount and the signed change
+(second minus first). A missing amount on one side counts as zero. Check
+unavailable categories and excluded rows before interpreting changes.
+Category shares use the recorded total in that currency, excluding the purchase.
+The bot omits shares for zero totals. When fuel costs are recorded, it also
+shows expenses excluding fuel, their monthly average and their cost per kilometre.
+
 The all-time report shows a positive profile purchase price separately and
 adds it once to expenses in your configured currency. Other currencies stay
 separate. Period reports exclude the purchase. Missing categories are marked
@@ -115,19 +128,25 @@ Plans and reminders are excluded.
 Running costs exclude the purchase. Each currency has its own total.
 The number in parentheses after a monthly label is the divisor in months.
 
-- All dates use calendar months from the earlier of the first matching
-  entry and the profile purchase date through the current month. An absent
-  or unreadable ISO purchase date falls back to the first entry.
+- A valid ISO purchase date excludes earlier expenses and readings.
+  All-time averages count calendar months from purchase through the current
+  month. If the date is missing or unreadable, counting starts with the
+  first recorded expense.
 - A past year uses 12 months. The current year includes January through
   the current month. A monthly selection uses one month. Months without
   expenses count, including partial months.
 - The all-time ownership average includes the purchase price once in the
   configured currency. It does not account for resale or depreciation.
-- Cost per kilometre divides recorded running costs by the change between
-  the first and last available readings in the period. The report combines
-  expense and odometer readings, converting miles at 1.609344 km per mile.
-  Mixed or unsupported units, a reset or no positive change give no rate.
-  Sparse readings may cover only part of the period.
+- Distance uses the first and last valid **Odometer** readings within the
+  period, starting on or after purchase. Fuel and repair readings are ignored.
+  Check the two dates in the report. An all-time distance is approximate
+  when the first reading is later than purchase or the purchase date is unknown.
+  Earlier expenses within the selected period still count.
+- A rate requires two readings with a positive difference and consistent
+  units. A decrease between dates suppresses the rate. Miles convert at
+  1.609344 km per mile. Check `/history odo` if no rate appears.
+- The all-time acquisition rate divides purchase plus recorded running
+  expenses by the same distance. Fuel and non-fuel rates exclude the purchase.
 
 For example, €120 in expenses over three months and 600 km gives €40 per
 month and €0.200 per km. With a €900 purchase the ownership average is €340
@@ -138,7 +157,8 @@ per month.
 Send `/report costs pdf` for all dates, `/report costs pdf 2026` for a year
 or `/report costs pdf 2026-03` for a month. The bot creates the PDF in memory
 for one permitted vehicle and sends it as protected content in the private
-chat. The summary uses the same calculations as the text report. Monthly
+chat. The summary uses the same calculations as the text report.
+A doughnut chart shows each currency's category shares. Monthly
 bars use separate scales for each category and currency. The existing
 `/export pdf` remains a fuel and maintenance report.
 

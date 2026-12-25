@@ -85,7 +85,9 @@ For pre-OdoBot apps, keep the old app and dataset names. Follow the
    the full image reference to the desired release and retain the dataset, credentials
    and allowlists. When leaving v1.0, follow the
    [group guard migration](../../README.md#truenas-scale--hexos).
-3. Start the app and repeat the verification above. If it fails, stop it,
+3. Start the app and repeat the verification above. From v1.15.9, send
+   `/start` privately and check the version at the bottom of the main menu.
+   Reopen the menu to refresh a message sent before the upgrade. If it fails, stop it,
    restore the previous YAML and image tag, and restart. If a database restore
    is needed, preserve the current data first and restore the backup to a
    separate dataset. Point the previous YAML at that copy. Reconcile pending
