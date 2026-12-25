@@ -8,12 +8,27 @@ services:
       ALLOWED_USER_IDS: "REPLACE_WITH_USER_IDS"    # Numeric user IDs, comma-separated
       LUBELOGGER_URL: "http://192.168.1.100:8080"   # Reachable from the container
       LUBELOGGER_API_KEY: "REPLACE_WITH_API_KEY"   # Editor key, or "" if auth is off
+      # For Basic Auth, clear LUBELOGGER_API_KEY and uncomment both lines.
+      # LUBELOGGER_USERNAME: "REPLACE_WITH_USERNAME"
+      # LUBELOGGER_PASSWORD: "REPLACE_WITH_PASSWORD"
+
       # Optional. An empty chat list allows authorized users in any group.
       GROUP_MODE: "mention_only"  # Use "disabled" for private chats only
       ALLOWED_CHAT_IDS: ""        # Example "-1001234567890,-1009876543210"
       # VEHICLE_ACCESS: '{"123456789":[1,2],"987654321":[2]}'
       # FAMILY_GROUPS: '{"-1001":{"members":[123456789],"read_only":true}}'
+
+      # Match your LubeLogger settings. Unit labels do not convert stored values.
       TZ: "Europe/Riga"
+      # DISTANCE_UNIT: "km"
+      # VOLUME_UNIT: "L"
+      # CURRENCY_SYMBOL: "€"
+
+      # Storage and delivery defaults. Intervals and timeouts are in seconds.
+      # DB_PATH: "/data/bot.db"
+      # QUEUE_RETRY_INTERVAL: "300"
+      # MAX_RETRY_ATTEMPTS: "3"
+      # HTTP_TIMEOUT: "60"
       SENT_RETENTION_DAYS: "30"   # 0 keeps confirmed entries indefinitely
 
     # 2. Existing dataset. Grant UID/GID 10001 read/write and directory traversal.

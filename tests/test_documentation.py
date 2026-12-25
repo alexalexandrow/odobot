@@ -22,6 +22,13 @@ def test_compose_image(file: Path) -> None:
     ]
 
 
+def test_quick_start_includes_current_truenas_yaml() -> None:
+    quick_start = (ROOT / "README.md").read_text().split("## Quick start\n", 1)[1]
+    section = quick_start.split("\n## ", 1)[0]
+    template = (ROOT / "docker-compose.truenas.yml").read_text()
+    assert f"```yaml\n{template}```" in section
+
+
 def test_installation_examples() -> None:
     for path in [ROOT / "README.md", *(ROOT / "docs/installation").glob("*.md")]:
         examples = EXAMPLES.findall(path.read_text())

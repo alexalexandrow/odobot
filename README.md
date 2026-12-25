@@ -63,7 +63,83 @@ tracks current validation results. Use the [NAS worksheet](docs/nas-acceptance.m
 
 ## Quick start
 
+Choose one setup for an existing LubeLogger server. For a terminal installation,
+skip to [Docker Compose with an env file](#docker-compose-with-an-env-file).
+
+### TrueNAS SCALE and HexOS
+
+In TrueNAS, open **Apps → Discover Apps → ⋮ → Install via YAML**.
+Copy the [full Custom App template](docker-compose.truenas.yml) below into the editor.
+This setup keeps the settings in YAML and needs no separate `.env` file.
+
+Before saving, replace the Telegram token, user IDs, LubeLogger URL, API key
+and dataset path. Use an empty key if authentication is disabled. Create the
+[dataset and grant access](docs/installation/truenas-scale.md#prepare-persistent-storage)
+to UID/GID 10001 first. Keep the completed YAML private.
+
+```yaml
+# TrueNAS SCALE / HexOS · Custom App · existing LubeLogger server
+# Edit the settings below in a private copy. Never share populated YAML.
+services:
+  odobot:
+    # 1. Required settings. Keep IDs quoted. Use $$ for a literal dollar sign.
+    environment:
+      TELEGRAM_BOT_TOKEN: "REPLACE_WITH_BOT_TOKEN"  # From BotFather
+      ALLOWED_USER_IDS: "REPLACE_WITH_USER_IDS"    # Numeric user IDs, comma-separated
+      LUBELOGGER_URL: "http://192.168.1.100:8080"   # Reachable from the container
+      LUBELOGGER_API_KEY: "REPLACE_WITH_API_KEY"   # Editor key, or "" if auth is off
+      # For Basic Auth, clear LUBELOGGER_API_KEY and uncomment both lines.
+      # LUBELOGGER_USERNAME: "REPLACE_WITH_USERNAME"
+      # LUBELOGGER_PASSWORD: "REPLACE_WITH_PASSWORD"
+
+      # Optional. An empty chat list allows authorized users in any group.
+      GROUP_MODE: "mention_only"  # Use "disabled" for private chats only
+      ALLOWED_CHAT_IDS: ""        # Example "-1001234567890,-1009876543210"
+      # VEHICLE_ACCESS: '{"123456789":[1,2],"987654321":[2]}'
+      # FAMILY_GROUPS: '{"-1001":{"members":[123456789],"read_only":true}}'
+
+      # Match your LubeLogger settings. Unit labels do not convert stored values.
+      TZ: "Europe/Riga"
+      # DISTANCE_UNIT: "km"
+      # VOLUME_UNIT: "L"
+      # CURRENCY_SYMBOL: "€"
+
+      # Storage and delivery defaults. Intervals and timeouts are in seconds.
+      # DB_PATH: "/data/bot.db"
+      # QUEUE_RETRY_INTERVAL: "300"
+      # MAX_RETRY_ATTEMPTS: "3"
+      # HTTP_TIMEOUT: "60"
+      SENT_RETENTION_DAYS: "30"   # 0 keeps confirmed entries indefinitely
+
+    # 2. Existing dataset. Grant UID/GID 10001 read/write and directory traversal.
+    # On upgrades, keep the same path. Back up the dataset before switching.
+    volumes:
+      - type: bind
+        source: /mnt/POOL/apps/odobot
+        target: /data
+        bind:
+          create_host_path: false
+
+    # Container defaults. Health checks are inherited from the image.
+    # For rolling v1 updates use :v1. Record the installed version via /start before updating.
+    image: ghcr.io/alexalexandrow/odobot:v1.15.10
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+```
+
+Save the app, then send `/start` privately, select a vehicle and check `/status`.
+For an existing installation, [update the existing app](docs/installation/truenas-scale.md#upgrade-and-rollback)
+and keep the same dataset. Run only one bot per Telegram token.
+
+### Docker Compose with an env file
+
 For a first deployment follow the [guided quick start](docs/quick-start.md).
+The [Compose file](docker-compose.yml) reads settings from `.env`.
 
 1. Download and extract the source archive from [v1.15.10](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.10).
    In the extracted directory, run `cp -n .env.example .env`.
