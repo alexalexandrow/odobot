@@ -79,19 +79,57 @@ verify the same vehicle is still selected, even if it has no readings.
 For pre-OdoBot apps, keep the old app and dataset names. Follow the
 [rename instructions](../../README.md#updating-the-bot) before upgrading.
 
-1. Save the current YAML privately and record the pinned image tag. Stop the
-   app, snapshot the complete bot dataset and keep a separate backup.
-2. Review the [changelog](../../CHANGELOG.md). Edit the existing app, change
-   the full image reference to the desired release and retain the dataset, credentials
-   and allowlists. When leaving v1.0, follow the
+### Choose an update policy
+
+Check `image:` under **Apps → Installed → OdoBot → Edit**. The release
+template pins a version. Keep your private YAML and change only this field
+when switching policies.
+
+| Image | What happens when a new release ships |
+| --- | --- |
+| `ghcr.io/alexalexandrow/odobot:v1.15.10` | Stays on this release. Edit the tag to change versions. |
+| `ghcr.io/alexalexandrow/odobot:v1` | Tracks stable 1.x releases. Use this to stay on v1 when v2 ships. |
+| `ghcr.io/alexalexandrow/odobot:latest` | Tracks the newest stable release, including a future major version. |
+
+TrueNAS [monitors upstream images](https://apps.truenas.com/managing-apps/managing-installed-apps/).
+An alert does not mean the new container has started. The TrueNAS
+[Custom App defaults](https://github.com/truenas/apps_validation/blob/master/catalog_reader/custom_app.py)
+use `1.0.0` and `custom`. A dialog showing `1.0.0 → 1.0.0` can still refer to
+a changed image. Check OdoBot's version in a **fresh** private `/start`
+response or reopen the main menu (available from v1.15.9).
+
+### Update a running installation
+
+1. Record the current OdoBot version, vehicle, language and `/queue` state.
+   Save the YAML privately. With a moving tag, also record the exact release
+   tag for rollback. Review the [changelog](../../CHANGELOG.md).
+2. Stop the app, snapshot the complete bot dataset and keep a separate
+   [backup](../backup-restore.md). Keep your existing host path, mount at
+   `/data`, identity, secrets and allowlists. When leaving v1.0, follow the
    [group guard migration](../../README.md#truenas-scale--hexos).
-3. Start the app and repeat the verification above. From v1.15.9, send
-   `/start` privately and check the version at the bottom of the main menu.
-   Reopen the menu to refresh a message sent before the upgrade. If it fails, stop it,
-   restore the previous YAML and image tag, and restart. If a database restore
-   is needed, preserve the current data first and restore the backup to a
-   separate dataset. Point the previous YAML at that copy. Reconcile pending
-   entries with LubeLogger before replaying an older queue.
+3. For `v1` or `latest`, select **OdoBot** in **Apps → Installed** and use
+   **Application Info → ⋮ → Update** if offered. Confirm only this app.
+   TrueNAS can pull the image and redeploy it under the same tag.
+   For a fixed tag, use **Edit**, change `image:` to the desired full
+   reference and save. Start the app if it remains stopped.
+4. If the dialog shows only `--` and **Update** stays disabled, cancel it.
+   Use **Edit** on the existing app to pin an explicit release from the table.
+   This changes the update policy until you switch back. Avoid creating a
+   second bot with the same Telegram token.
+5. Check the version in Telegram, then run `/status`, `/last odo` and
+   `/queue`. Check the selected vehicle and language. Pending records may
+   have been delivered during the restart. Check LubeLogger before retrying.
+
+### Roll back a moving tag
+
+Stop OdoBot. Edit the existing YAML to use the previous **exact** release,
+using the tag recorded in step 1 (for example, `v1.15.9`). Restoring a YAML file
+with `latest` or `v1` can pull the same new image again. Keep the existing
+mount and start the app. Repeat the checks above.
+
+If database recovery is necessary, preserve the current data first.
+Restore the stopped backup to a separate dataset and point the old version
+at that copy. Reconcile the queue with LubeLogger before replaying entries.
 
 ## Troubleshooting
 

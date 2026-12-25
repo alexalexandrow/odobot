@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.15.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.9).**
+**Released through [v1.15.10](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.10).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -485,6 +485,8 @@ monthly ownership averages, running costs per kilometre and private PDF reports.
 - [1.15.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.8) Show running costs with and without fuel, monthly and per kilometre. Compact PDF summaries and label both odometer readings.
 
 - [1.15.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.9) Display the installed OdoBot version in the private main menu using the same offline release metadata as the source command.
+
+- [1.15.10](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.10) Document TrueNAS Custom App updates and verify that SQLite settings and queued records survive a moving image tag, pinned rollback and redeployment.
 
 ## v2.0.x · TrueNAS Community catalog
 

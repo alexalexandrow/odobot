@@ -50,6 +50,8 @@ echo "Checking upgrade and rollback with $previous ($digest)"
 docker pull --platform linux/amd64 "$prior"
 sudo install -d -o 10001 -g 10001 -m 0700 "$work/previous"
 round_trip "$prior" previous "$work/previous"
+sudo install -d -o 10001 -g 10001 -m 0700 "$work/channel"
+bash .github/scripts/test-image-update.sh "$prior" "$image" "$previous" "$GITHUB_REF_NAME" "$work/channel"
 
 offline=(--network none --read-only --cap-drop ALL --security-opt no-new-privileges
   --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m
