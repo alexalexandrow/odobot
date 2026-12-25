@@ -18,6 +18,7 @@ branch coverage. Live Telegram and NAS checks remain separate.
 
 | Version | Local tests | Statement coverage | Branch coverage |
 | --- | ---: | ---: | ---: |
+| 1.15.10 | 847 | 3,583 / 3,583 | 976 / 976 |
 | 1.15.9 | 847 | 3,583 / 3,583 | 976 / 976 |
 | 1.15.0 | 838 | 3,420 / 3,420 | 896 / 896 |
 | 1.14.4 | 830 | 3,306 / 3,306 | 854 / 854 |

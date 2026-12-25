@@ -57,6 +57,11 @@ when you stop or replace the Telegram bot.
    in LubeLogger before resubmitting anything. If necessary, follow
    [the rollback procedure](truenas-scale.md#upgrade-and-rollback).
 
+For a Custom App managed through TrueNAS, follow the
+[image update guide](truenas-scale.md#upgrade-and-rollback).
+If the dialog shows `1.0.0` or `custom`, confirm the running OdoBot version
+in a fresh private `/start` response.
+
 ## Verify and troubleshoot
 
 - In private, send `/start`, select a vehicle, then check `/status`, `/last odo`

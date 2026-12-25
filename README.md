@@ -152,6 +152,11 @@ set the pull policy to **Never** on the offline host.
 
 To build this version locally, run `docker build -t ghcr.io/alexalexandrow/odobot:v1.15.10 .` from the source directory.
 
+For existing TrueNAS Custom Apps, see [update policies and rollback](docs/installation/truenas-scale.md#upgrade-and-rollback).
+The template pins an exact release. Use `v1` for updates within v1 or
+`latest` to follow stable releases across major versions. Record the current
+version before updating so you can pin it for rollback.
+
 ## Architecture
 
 A single Telegram polling process validates commands, sends records to LubeLogger

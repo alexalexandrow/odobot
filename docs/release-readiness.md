@@ -1,5 +1,20 @@
 # Pre-submission checks
 
+## TrueNAS Custom App updates · 1.15.10
+
+On 2026-12-25 the [release run](https://github.com/alexalexandrow/odobot/actions/runs/51843675612)
+passed. The [update probe](../.github/scripts/test-image-update.sh) moved a
+local tag from 1.15.9 to 1.15.10, ran the previous pinned image, then started
+1.15.10 again. Both the local Podman rehearsal and the AMD64 Docker release
+job used isolated storage and synthetic data. SQLite integrity, active
+vehicle, language, queued records, retries and saved preferences were checked.
+A live TrueNAS UI update and real dataset permissions still require NAS testing.
+
+Both published platforms reported v1.15.10 offline. Cosign verification
+passed, `v1` and `latest` matched the signed release index, and all seven
+asset checksums matched. No open PRs were found. Dependabot still reported
+the moderate Pillow alert described below. PyPI offered 13.0.0 at review time.
+
 ## Installed version · 1.15.9
 
 On 2026-12-25 the [release workflow](https://github.com/alexalexandrow/odobot/actions/runs/51834593582)
