@@ -10,7 +10,7 @@ from telegram.constants import ChatType
 from telegram.ext import ContextTypes
 
 from bot.exceptions import BotError
-from bot.handlers.access import active_vehicle
+from bot.handlers.access import active_vehicle, vehicle_profile
 from bot.handlers.report import load_rows, summary
 from bot.i18n import get_text
 from bot.services.analytics import Entry, period_key, select_period
@@ -93,7 +93,13 @@ async def export_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             return
         if args[0] == "pdf":
             data = await asyncio.to_thread(
-                pdf_report, rows, vehicle, key, lang, summary(rows, lang)
+                pdf_report,
+                rows,
+                vehicle,
+                key,
+                lang,
+                summary(rows, lang),
+                await vehicle_profile(context, vehicle),
             )
         else:
             data = csv_file(rows)

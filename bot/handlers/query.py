@@ -6,6 +6,7 @@ import asyncio
 import logging
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram.constants import ChatType
 from telegram.ext import ContextTypes
 
 from bot.exceptions import LubeLoggerApiError, LubeLoggerResponseError, LubeLoggerUnreachableError
@@ -161,7 +162,16 @@ async def vehicle_card(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         history = await asyncio.gather(
             *(latest_record(context, lang, vehicle_id, kind) for kind in ("odo", "fuel"))
         )
-        text = "\n\n".join([get_text("card_title", lang, name=vehicle.display_name), *history])
+        text = "\n\n".join(
+            [
+                get_text(
+                    "card_title",
+                    lang,
+                    name=vehicle.label(update.effective_chat.type == ChatType.PRIVATE),
+                ),
+                *history,
+            ]
+        )
     actions = [
         InlineKeyboardButton(
             get_text("add_" + kind, lang), callback_data=f"add:{kind}:{vehicle_id}"

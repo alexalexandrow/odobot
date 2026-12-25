@@ -10,12 +10,18 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 from bot.i18n import get_text
+from bot.models.responses import Vehicle
 from bot.regional import display_date, number
 from bot.services.analytics import Entry, monthly
 
 
 def pdf_report(
-    rows: list[Entry], vehicle: int, period: str, lang: str, summary: list[str]
+    rows: list[Entry],
+    vehicle: int,
+    period: str,
+    lang: str,
+    summary: list[str],
+    profile: Vehicle | None = None,
 ) -> bytes:
     buffer = BytesIO()
     fonts = Path(__file__).resolve().parents[1] / "fonts"
@@ -54,6 +60,8 @@ def pdf_report(
         title = get_text(
             "report_title", lang, vehicle=vehicle, period=period or get_text("report_all", lang)
         )
+        if profile:
+            title = profile.label() + " · " + title.partition(" · ")[2]
         label(
             40,
             754,

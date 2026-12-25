@@ -4,7 +4,7 @@ from telegram import Update
 from telegram.ext import ContextTypes
 
 from bot.exceptions import BotError
-from bot.handlers.access import active_vehicle
+from bot.handlers.access import active_vehicle, vehicle_profile
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
@@ -54,6 +54,9 @@ async def history_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             )
             selected = rows[::-1][(page - 1) * 8 : page * 8]
             title = get_text("hist_title", lang, vehicle=vehicle, page=page)
+            profile = await vehicle_profile(context, vehicle)
+            if profile:
+                title = profile.label() + " · " + title.partition(" · ")[2]
             text = get_text("hist_" + kind, lang) + " · " + title + "\n"
             text += "\n".join(line(row, lang) for row in selected) or get_text("hist_empty", lang)
         except (ValueError, BotError):

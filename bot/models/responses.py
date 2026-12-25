@@ -38,6 +38,11 @@ class Vehicle(BaseModel):
         name = " ".join(p for p in parts if p).strip()
         return name or f"Vehicle #{self.id}"
 
+    def label(self, private: bool = True) -> str:
+        name = " ".join(self.display_name.split())[:100]
+        plate = " ".join(self.license_plate.split())[:24] if private else ""
+        return f"{name} · {plate}" if plate else name
+
 
 class QueueItem(BaseModel):
     """Represents a queued record in SQLite."""

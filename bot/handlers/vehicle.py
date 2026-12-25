@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram.constants import ChatType
 from telegram.ext import CallbackQueryHandler, CommandHandler, ContextTypes, filters
 
 from bot.exceptions import LubeLoggerApiError, LubeLoggerUnreachableError
@@ -35,7 +36,13 @@ async def vehicle_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         return
 
     keyboard = [
-        [InlineKeyboardButton(v.display_name, callback_data=f"vehicle:{v.id}")] for v in vehicles
+        [
+            InlineKeyboardButton(
+                v.label(update.effective_chat.type == ChatType.PRIVATE),
+                callback_data=f"vehicle:{v.id}",
+            )
+        ]
+        for v in vehicles
     ]
     await selector(
         update,
@@ -79,7 +86,7 @@ async def vehicle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         if selected_vehicle is None:
             await show(update, get_text("vehicle_not_found", lang), lang, back="vehicle", edit=True)
             return
-        vehicle_name = selected_vehicle.display_name
+        vehicle_name = selected_vehicle.label(update.effective_chat.type == ChatType.PRIVATE)
 
     await config_store.set_active_vehicle(user_id, vehicle_id)
     await show(

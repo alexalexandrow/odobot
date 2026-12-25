@@ -8,10 +8,11 @@ from telegram import Update
 from telegram.ext import ContextTypes
 
 from bot.exceptions import BotError
-from bot.handlers.access import active_vehicle, permitted
+from bot.handlers.access import active_vehicle, permitted, vehicle_profile
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
+from bot.models.responses import Vehicle
 from bot.models.validators import record_today
 from bot.regional import display_date, money, number
 from bot.services.analytics import (
@@ -36,7 +37,7 @@ COST_KINDS = (*KINDS, "repair", "upgrade", "supply", "tax", "inspection")
 
 
 async def cost_lines(
-    context: ContextTypes.DEFAULT_TYPE, vehicle: int, key: str, lang: str
+    context: ContextTypes.DEFAULT_TYPE, vehicle: int, key: str, lang: str, profile: Vehicle | None
 ) -> tuple[list[str], list[Entry]]:
     """Sum only visible ledger entries. Never infer a purchase date or exchange rate."""
     client = context.bot_data["lubelogger_client"]
@@ -50,11 +51,6 @@ async def cost_lines(
     def amount(value: Decimal, currency: str) -> str:
         return money(format(value, ".2f"), currency, lang, space=True)
 
-    try:
-        profiles = await client.get_vehicles()
-        profile = next((v for v in profiles if v.id == vehicle), None)
-    except (BotError, ValueError):
-        profile = None
     purchase_date = str(getattr(profile, "purchase_date", ""))
     try:
         bought = date.fromisoformat(purchase_date.split("T")[0])
@@ -247,10 +243,15 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             title = get_text(
                 "report_title", lang, vehicle=target, period=key or get_text("report_all", lang)
             )
+            profile = await vehicle_profile(context, target)
+            if profile:
+                title = profile.label() + " · " + title.partition(" · ")[2]
             if costs:
-                lines, ledger = await cost_lines(context, target, key, lang)
+                lines, ledger = await cost_lines(context, target, key, lang, profile)
                 if pdf:
-                    data = await asyncio.to_thread(pdf_report, ledger, target, key, lang, lines)
+                    data = await asyncio.to_thread(
+                        pdf_report, ledger, target, key, lang, lines, profile
+                    )
                     await update.message.reply_document(
                         data, filename=f"costs-{target}-{key or 'all'}.pdf", protect_content=True
                     )
@@ -258,7 +259,7 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             else:
                 rows = select_period(await load_rows(context, target), key)
                 lines = chart(rows, lang) if plot else summary(rows, lang)
-            sections.append("\n".join([title, *lines]))
+            sections.append("\n".join([title, "", *lines]))
         text = "\n\n".join(sections)
     except OverflowError:
         text = get_text("export_limit", lang)

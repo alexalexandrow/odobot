@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 from telegram.ext import ContextTypes
 
-from bot.handlers.access import permitted
+from bot.handlers.access import permitted, vehicle_profile
 from bot.handlers.report import KINDS, summary
 from bot.i18n import get_text
 from bot.services.analytics import history, select_period
@@ -148,6 +148,9 @@ async def deliver(
 
     async def send(changed: dict, text: str) -> bool:
         nonlocal state
+        profile = await vehicle_profile(context, vehicle)
+        if profile:
+            text = (profile.label() + "\n" + text)[:4096]
         if not allowed() or not await subscriptions.save(user, vehicle, changed, state):
             return False
         try:

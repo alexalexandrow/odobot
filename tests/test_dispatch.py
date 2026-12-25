@@ -928,6 +928,9 @@ async def test_notifications(app: Application, tmp_path: Path) -> None:
         dict(id=1, metric="date", duedate="2026-01-02"),
         dict(id=2, metric="odometer", dueodometer=100, duedistance=-2),
     ]
+    from bot.models.responses import Vehicle
+
+    data["lubelogger_client"].get_vehicles.return_value = [Vehicle(id=5, licensePlate="ABC")]
     data["lubelogger_client"].reminders.return_value = rows
     assert "saved" in (await send(app, "/reminders on"))["text"]
 
@@ -1257,3 +1260,16 @@ async def test_ownership_distance(app: Application) -> None:
     assert "Estimated" not in text and "supplies" not in text.lower()
     readings.append({"date": "2026-02-12", "odometer": 1})
     assert "meter reset" in (await send(app, "/report costs"))["text"]
+
+
+async def test_private_identity(app: Application) -> None:
+    from bot.models.responses import Vehicle
+
+    client = app.bot_data["lubelogger_client"]
+    profile = Vehicle(id=5, make="Volvo", model="V70", licensePlate="AB-1234")
+    client.get_vehicles.return_value = [profile]
+    client.history.return_value = []
+    assert profile.label(False) == "Volvo V70"
+    assert profile.label() in (await send(app, "/history"))["text"]
+    assert profile.label() in (await send(app, "/report costs"))["text"]
+    assert "AB-1234" not in str(await send(app, "/vehicle@log_bot", chat=-101))

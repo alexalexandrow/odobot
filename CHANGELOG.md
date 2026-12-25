@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.15.2] - 2026-12-25
+
+### Changed
+
+- Identify vehicles by name and registration in private reports, PDFs, history, cards, selectors and notifications. Keep plates out of group replies.
+
+[Compare with 1.15.1](https://github.com/alexalexandrow/odobot/compare/v1.15.1...v1.15.2)
+
 ## [1.15.1] - 2026-12-25
 
 ### Changed
@@ -1338,7 +1346,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.1...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.2...main
+[1.15.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.2
 [1.15.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.1
 [1.15.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.0
 [1.14.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.4
