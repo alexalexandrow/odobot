@@ -1,3 +1,4 @@
+import { readmeArt } from "./readme.mjs";
 // Rebuild the public examples from localized message templates and fixed sample data.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -18,21 +19,17 @@ function text(key) {
     return demo[field];
   });
 }
-// Use the runtime formatters so the illustration tracks locale changes.
-const examples = JSON.parse(execFileSync("uv", ["run", "--locked", "python", "-c", `
+const languages = JSON.parse(execFileSync("uv", ["run", "--locked", "python", "-c", `
 import json
-from bot.i18n import get_text_with_units
-print(json.dumps([
-    get_text_with_units({}, "last_fuel", lang, date="2026-03-14",
-                        liters="42.5", cost="78.90", odometer=45200, missed="")
-    for lang in ("ru", "lv")
-]))
+from bot.languages import SUPPORTED_LANGUAGES
+print(json.dumps(SUPPORTED_LANGUAGES))
 `], {cwd: fileURLToPath(local("../../")), encoding: "utf8"}));
 const slides = [
-  ["languages", "One garage, eight languages", "Each driver chooses a language with /lang. The same fill-up appears here in Russian and Latvian.", [
-    ["/last fuel", examples[0]],
-    ["/last fuel", examples[1]],
+  ["overview", "", "", [
+    ["/fuel 45200 42.5 78.90", text("fuel_saved").replace("78.9", "78.90")],
+    ["/odo 45320", text("odometer_saved").replace("45200", "45320")],
   ]],
+  ["languages", "", "", [["/lang", text("help_hint_lang")]]],
   ["records", "Log a fill-up", "Send mileage, fuel volume and total cost in a single message.", [
     ["/fuel 45200 42.5 78.9", text("fuel_saved")],
     ["/odo 45320", text("odometer_saved").replace("45200", "45320")],
@@ -47,7 +44,9 @@ const temp = mkdtempSync(join(tmpdir(), "catalog-demo-"));
 try {
   for (const [name, title, caption, pairs] of slides) {
     if (process.argv[2] && process.argv[2] !== name) continue;
-    const html = `<!doctype html><meta charset="utf-8"><style>
+    const html = ["overview", "languages"].includes(name)
+      ? readmeArt(name, icon, pairs, languages, escapeHtml)
+      : `<!doctype html><meta charset="utf-8"><style>
     *{box-sizing:border-box}body{margin:0;color:#f4fffe;font:24px/1.45 "Noto Sans",sans-serif;
       background:radial-gradient(ellipse at 75% 55%,#10515f,#082436 65%,#071c2a);
       display:grid;grid-template-columns:420px 1fr;gap:56px;padding:74px;height:800px}

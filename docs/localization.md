@@ -6,6 +6,8 @@ codes select English. The stored choice survives restarts and client language
 changes. Use `/lang` to change it. Restoring a settings backup can also change
 the language. Telegram's slash-command list follows the client language.
 
+![The OdoBot language picker with all eight supported languages](../catalog/media/languages.png)
+
 ## Language matrix
 
 These examples show the same date and amount. Each language uses one

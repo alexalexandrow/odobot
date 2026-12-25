@@ -38,9 +38,9 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 - **Reports** — use `/report` for costs and consumption, then `/export pdf` to take a copy.
 - **Offline queue** — if LubeLogger is down, the bot keeps pending entries in SQLite. Check progress with `/queue`.
 
-![Example of the same fill-up in Russian and Latvian](catalog/media/languages.png)
+![OdoBot confirms a fuel purchase and an odometer reading in English](catalog/media/overview.png)
 
-[Fuel entry](catalog/media/records.png) · [Offline queue](catalog/media/queue.png) · [Language matrix](docs/localization.md)
+[Fuel entry](catalog/media/records.png) · [Offline queue](catalog/media/queue.png) · [Languages](#languages)
 
 ## Installation
 
@@ -103,7 +103,12 @@ Compare two years with `/report costs compare 2025 2026`.
 After updating, send `/start` privately or reopen the main menu. The footer
 shows the installed version, for example **OdoBot v1.15.10**, even offline from GitHub.
 
-Use `/lang` for replies, reports and buttons in [eight languages](docs/localization.md).
+## Languages
+
+Use `/lang` to choose a language for replies, buttons and reports. Each driver has their own setting.
+See [language detection and regional formats](docs/localization.md).
+
+![OdoBot supports English, Italian, Russian, Latvian, German, Polish, Spanish and French](catalog/media/languages.png)
 
 ## Updating the bot
 
