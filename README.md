@@ -49,7 +49,7 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 | Docker with an existing LubeLogger server | [Quick start](#quick-start) or [Docker installation and updates](docs/installation/docker.md) |
 | Docker with a new LubeLogger server | [Set up both services](docs/installation/docker.md#start-a-new-server-and-bot-together) |
 | [TrueNAS SCALE](docs/installation/truenas-scale.md) or [HexOS](docs/installation/hexos.md) | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
-| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.8) |
+| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.9) |
 
 The Compose templates pin a version for predictable upgrades. Keep your
 existing dataset and settings when updating. Stop the bot and [back up](docs/backup-restore.md) the
@@ -65,7 +65,7 @@ tracks current validation results. Use the [NAS worksheet](docs/nas-acceptance.m
 
 For a first deployment follow the [guided quick start](docs/quick-start.md).
 
-1. Download and extract the source archive from [v1.15.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.8).
+1. Download and extract the source archive from [v1.15.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.9).
    In the extracted directory, run `cp -n .env.example .env`.
 
 2. Replace all sample IDs and edit these four settings in `.env`. Get a token from [@BotFather](https://t.me/BotFather),
@@ -105,7 +105,7 @@ Use `/lang` for replies, reports and buttons in [eight languages](docs/localizat
 
 **Upgrading from LubeLogger Telegram Bot** — stop the existing bot and
 back up its data. Change only the image in your existing app to
-`ghcr.io/alexalexandrow/odobot:v1.15.8`. Keep your service name, project
+`ghcr.io/alexalexandrow/odobot:v1.15.9`. Keep your service name, project
 directory, storage, permissions, token and user IDs. The new templates use
 different names for fresh installations. Never run two instances with the
 same bot token. The Telegram account name is managed separately in BotFather.
@@ -134,7 +134,7 @@ and the Linux archive for your NAS from the same release. Verify the checksum
 before importing the archive. The example uses AMD64. Substitute `arm64` for ARM64.
 
 ```bash
-archive=odobot-v1.15.8-linux-amd64.tar.gz
+archive=odobot-v1.15.9-linux-amd64.tar.gz
 grep -F "  $archive" SHA256SUMS | sha256sum -c - && docker load -i "$archive"
 ```
 
@@ -146,7 +146,7 @@ set the pull policy to **Never** on the offline host.
 - When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/odobot:v1.15.8 .` from the source directory.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/odobot:v1.15.9 .` from the source directory.
 
 ## Architecture
 
@@ -209,7 +209,7 @@ Update the [roadmap](ROADMAP.md) when a milestone changes. Update the project
 version, lockfile, Compose image tags and README examples.
 Add one dated section to [CHANGELOG.md](CHANGELOG.md) using the existing format.
 Use exactly `vMAJOR.MINOR.PATCH` with no leading zeroes for new stable releases.
-Push the matching Git tag (for example, `v1.15.8`) with the release commit.
+Push the matching Git tag (for example, `v1.15.9`) with the release commit.
 [Release Actions](https://github.com/alexalexandrow/odobot/actions/workflows/release.yml)
 checks the tag, runs tests and scans, publishes both Docker architectures and
 creates the GitHub Release. To retry, run the workflow manually on the same tag.

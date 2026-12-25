@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import tomllib
 from html import escape
-from pathlib import Path
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatType
@@ -13,6 +11,7 @@ from telegram.ext import ContextTypes
 from bot.command_catalog import COMMAND_CATALOG
 from bot.handlers.screens import show
 from bot.i18n import get_text
+from bot.release import installed_tag, project_metadata
 from bot.services.config_store import ConfigStore
 
 
@@ -91,10 +90,8 @@ async def help_example(update: Update, context: ContextTypes.DEFAULT_TYPE, name:
 async def distribution_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Offer the exact release sources and terms without contacting LubeLogger."""
     lang = await context.bot_data["config_store"].get_language(update.effective_user.id)
-    project = tomllib.loads(
-        (Path(__file__).resolve().parents[2] / "pyproject.toml").read_text(encoding="utf-8")
-    )["project"]
-    tag = "v" + project["version"]
+    project = project_metadata()
+    tag = installed_tag()
     repo = project["urls"]["Repository"].rstrip("/")
     text = get_text(
         "distribution",

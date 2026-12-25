@@ -1330,3 +1330,16 @@ async def test_nonfuel_costs(app: Application) -> None:
     assert "Monthly excluding fuel · € 60.00" in text
     assert "Excluding fuel / km · € 0.300" in text
     assert "Running costs per km (200.0 km) · € 0.500" in text
+
+
+async def test_home_displays_installed_release(app: Application) -> None:
+    import tomllib
+
+    version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+    expected = f"OdoBot v{version}"
+    for vehicle in (None, 5):
+        app.bot_data["config_store"].get_active_vehicle.return_value = vehicle
+        for cmd in ("/start", "menu:home"):
+            text = (await send(app, cmd, button=cmd == "menu:home"))["text"]
+            assert text.endswith(expected) and text.count(expected) == 1
+    assert expected not in (await send(app, "/start@log_bot", chat=-101))["text"]

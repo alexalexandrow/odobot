@@ -9,6 +9,7 @@ from telegram.ext import ContextTypes
 from bot.handlers.personal import labels, personal
 from bot.i18n import get_text, get_text_with_units
 from bot.middleware.group_guard import group_choice
+from bot.release import installed_tag
 from bot.services.assistance import last_mileage
 
 
@@ -47,6 +48,7 @@ async def show(
         options["parse_mode"] = ParseMode.HTML
     if update.effective_chat.type == ChatType.PRIVATE:
         if home:
+            text += f"\n\nOdoBot {installed_tag()}"
             reply_markup = reply_markup or menu_keyboard(lang)
         else:
             rows = list(reply_markup.inline_keyboard) if reply_markup else []
