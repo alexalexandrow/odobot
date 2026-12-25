@@ -1,4 +1,7 @@
 {
+  "odo_invalid": "Check readings, units or meter reset",
+  "odo_estimate": "Estimated distance",
+  "purchased": "Purchased",
   "cost_owner": "Monthly incl. purchase",
   "cost_month": "Running costs per month",
   "cost_distance": "Running costs per {unit}",

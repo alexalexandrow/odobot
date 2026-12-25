@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.15.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.0).**
+**Released through [v1.15.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.1).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -467,6 +467,8 @@ before publication. Block A shipped in v1.14.1.
 [1.15.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.0) adds
 [vehicle expenses](docs/commands.md#vehicle-expenses), purchase price,
 monthly ownership averages, running costs per kilometre and private PDF reports.
+
+- [1.15.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.1) Use post-purchase odometer readings for running, fuel and acquisition costs per kilometre. Flag incomplete mileage and resets.
 
 ## v2.0.x · TrueNAS Community catalog
 

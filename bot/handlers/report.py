@@ -1,6 +1,7 @@
 """Private reports for permitted vehicles."""
 
 import asyncio
+from datetime import date
 from decimal import Decimal
 
 from telegram import Update
@@ -49,6 +50,17 @@ async def cost_lines(
     def amount(value: Decimal, currency: str) -> str:
         return money(format(value, ".2f"), currency, lang, space=True)
 
+    try:
+        profiles = await client.get_vehicles()
+        profile = next((v for v in profiles if v.id == vehicle), None)
+    except (BotError, ValueError):
+        profile = None
+    purchase_date = str(getattr(profile, "purchase_date", ""))
+    try:
+        bought = date.fromisoformat(purchase_date.split("T")[0])
+    except ValueError:
+        bought = None
+
     for kind in COST_KINDS:
         label = get_text("hist_" + kind, lang)
         try:
@@ -65,6 +77,7 @@ async def cost_lines(
             except ValueError:
                 missing += 1
         rows = select_period(entries, key)
+        rows = [r for r in rows if not bought or r.day >= bought]
         ledger.extend(rows)
         missing += sum(row.cost is None for row in rows)
         for (_, currency), value in sorted(totals(rows).items()):
@@ -79,15 +92,10 @@ async def cost_lines(
         lines.append(f"{get_text('cost_total', lang)} · {amount(value, currency)}")
 
     combined = None
-    purchase_date = ""
+    if bought:
+        lines.append(f"{get_text('purchased', lang)} · {display_date(bought, lang)}")
     if not key:
-        try:
-            profiles = await client.get_vehicles()
-            profile = next((v for v in profiles if v.id == vehicle), None)
-            price = parse_number(getattr(profile, "purchase_price", None))
-            purchase_date = str(getattr(profile, "purchase_date", ""))
-        except (BotError, ValueError):
-            price = None
+        price = parse_number(getattr(profile, "purchase_price", None))
         purchase = get_text("cost_purchase", lang)
         if price:
             lines.append(f"{purchase} · {amount(price, units.currency)}")
@@ -97,10 +105,33 @@ async def cost_lines(
             lines.append(f"{purchase} · {unavailable}")
     if amounts or combined:
         try:
-            odometers = select_period(await history(client, vehicle, "odo", units), key)
+            raw_odo = await client.history(vehicle, "odo")
+            odometers = []
+            for item in raw_odo:
+                if str(item.get("vehicleId", vehicle)) != str(vehicle):
+                    continue
+                try:
+                    row = parse_entry(item, "odo", units)
+                except ValueError:
+                    continue
+                if row.mileage is not None and (not bought or row.day >= bought):
+                    odometers.append(row)
+            odometers = select_period(odometers, key)
         except (ValueError, BotError):
             odometers = []
-        distance = travelled_km(ledger + odometers)
+        odometers.sort(key=lambda r: (r.day, r.mileage))
+        distance = travelled_km(odometers)
+        if odometers:
+            first, last = odometers[0], odometers[-1]
+            for reading in (first, last):
+                lines.append(
+                    f"{display_date(reading.day, lang)} · "
+                    f"{number(reading.mileage, lang)} {reading.units.distance}"
+                )
+            if not distance:
+                lines.append(get_text("odo_invalid", lang))
+            elif not key and first.day != bought:
+                lines.append(get_text("odo_estimate", lang))
         months = expense_months(
             key,
             purchase_date,
@@ -120,7 +151,17 @@ async def cost_lines(
             )
             km = f" ({number(f'{distance:.1f}', lang)} km)" if distance else ""
             lines.append(f"{get_text('cost_distance', lang, unit='km')}{km} · {rate}")
-    lines.append(get_text("cost_note", lang))
+            if distance:
+                fuel = totals(ledger).get(("fuel", currency))
+                for label, total in (
+                    ("hist_fuel", fuel),
+                    ("cost_combined", combined if currency == units.currency else None),
+                ):
+                    if total is not None:
+                        per_km = money(f"{total / distance:.3f}", currency, lang, space=True)
+                        lines.append(f"{get_text(label, lang)} / km · {per_km}")
+    if any(row.kind == "supply" for row in ledger):
+        lines.append(get_text("cost_note", lang))
     return lines, ledger
 
 

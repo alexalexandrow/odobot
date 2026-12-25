@@ -1,4 +1,7 @@
 {
+  "odo_invalid": "Pārbaudiet rādījumus, vienības un atiestatīšanu",
+  "odo_estimate": "Aptuvens nobraukums",
+  "purchased": "Iegāde",
   "cost_owner": "Mēnesī ar pirkumu",
   "cost_month": "Ekspluatācija mēnesī",
   "cost_distance": "Izmaksas par {unit}",

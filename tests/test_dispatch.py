@@ -1159,7 +1159,7 @@ async def test_vehicle_costs(app: Application) -> None:
     assert "With purchase · € 118.00" in text
     assert "999" not in text
     assert "No records" in (await send(app, "/report costs 2025"))["text"]
-    client.get_vehicles.assert_awaited_once()
+    assert client.get_vehicles.await_count == 2
 
 
 async def test_partial_costs(app: Application) -> None:
@@ -1234,3 +1234,26 @@ async def test_cost_metrics_and_pdf(app: Application, monkeypatch: pytest.Monkey
 
 def too_big_pdf(*args: object) -> None:
     raise OverflowError
+
+
+async def test_ownership_distance(app: Application) -> None:
+    from bot.models.responses import Vehicle
+
+    client = app.bot_data["lubelogger_client"]
+    client.get_vehicles.return_value = [Vehicle(id=5, purchasePrice=500, purchaseDate="2026-02-01")]
+    readings = [
+        {"date": "2026-01-01", "odometer": 100},
+        {"vehicleId": 8, "date": "2026-02-01", "odometer": 500},
+        {"date": "bad", "odometer": 700},
+        {"date": "2026-02-01", "odometer": 1000},
+        {"date": "2026-02-11", "odometer": 1100},
+    ]
+    client.history.side_effect = lambda v, k: {
+        "odo": readings,
+        "fuel": [{"date": "2026-02-03", "cost": 20, "odometer": 0}],
+    }.get(k, [])
+    text = (await send(app, "/report costs"))["text"]
+    assert "Fuel / km · € 0.200" in text and "With purchase / km · € 5.200" in text
+    assert "Estimated" not in text and "supplies" not in text.lower()
+    readings.append({"date": "2026-02-12", "odometer": 1})
+    assert "meter reset" in (await send(app, "/report costs"))["text"]

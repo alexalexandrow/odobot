@@ -1,4 +1,7 @@
 {
+  "odo_invalid": "Sprawdź odczyty, jednostki i reset",
+  "odo_estimate": "Szacowany przebieg",
+  "purchased": "Data zakupu",
   "cost_owner": "Miesięcznie z zakupem",
   "cost_month": "Koszty eksploatacji na miesiąc",
   "cost_distance": "Koszt za {unit}",

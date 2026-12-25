@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.15.1] - 2026-12-25
+
+### Changed
+
+- Use post-purchase odometer readings for running, fuel and acquisition costs per kilometre. Flag incomplete mileage and resets.
+
+[Compare with 1.15.0](https://github.com/alexalexandrow/odobot/compare/v1.15.0...v1.15.1)
+
 ## [1.15.0] - 2026-12-25
 
 ### Added
@@ -1330,7 +1338,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.0...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.1...main
+[1.15.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.1
 [1.15.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.0
 [1.14.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.4
 [1.14.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.3

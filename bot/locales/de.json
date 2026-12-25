@@ -1,4 +1,7 @@
 {
+  "odo_invalid": "Zählerstand, Einheit und Rücksetzung prüfen",
+  "odo_estimate": "Geschätzte Strecke",
+  "purchased": "Gekauft",
   "cost_owner": "Monatlich inkl. Kaufpreis",
   "cost_month": "Betriebskosten pro Monat",
   "cost_distance": "Kosten pro {unit}",

@@ -1,4 +1,7 @@
 {
+  "odo_invalid": "Verifica letture, unità e azzeramenti",
+  "odo_estimate": "Distanza stimata",
+  "purchased": "Acquisto",
   "cost_owner": "Al mese con acquisto",
   "cost_month": "Spese mensili di utilizzo",
   "cost_distance": "Spese per {unit}",

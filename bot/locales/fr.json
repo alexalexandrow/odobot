@@ -1,4 +1,7 @@
 {
+  "odo_invalid": "Vérifiez relevés, unités et remises à zéro",
+  "odo_estimate": "Distance estimée",
+  "purchased": "Achat",
   "cost_owner": "Par mois avec achat",
   "cost_month": "Frais mensuels d’utilisation",
   "cost_distance": "Frais par {unit}",
