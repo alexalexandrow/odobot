@@ -38,7 +38,12 @@ COST_KINDS = (*KINDS, "repair", "upgrade", "supply", "tax", "inspection")
 
 
 async def cost_lines(
-    context: ContextTypes.DEFAULT_TYPE, vehicle: int, key: str, lang: str, profile: Vehicle | None
+    context: ContextTypes.DEFAULT_TYPE,
+    vehicle: int,
+    key: str,
+    lang: str,
+    profile: Vehicle | None,
+    previous: str = "",
 ) -> tuple[list[str], list[Entry]]:
     """Sum only visible ledger entries. Never infer a purchase date or exchange rate."""
     client = context.bot_data["lubelogger_client"]
@@ -47,6 +52,7 @@ async def cost_lines(
     lines = []
     amounts: dict[str, Decimal] = {}
     shares: list[tuple[int, str, Decimal]] = []
+    baseline: list[Entry] = []
     ledger: list[Entry] = []
     missing = 0
 
@@ -74,14 +80,42 @@ async def cost_lines(
                 entries.append(parse_entry(raw, kind, units))
             except ValueError:
                 missing += 1
+        entries = [r for r in entries if not bought or r.day >= bought]
+        if previous:
+            older = select_period(entries, previous)
+            baseline.extend(older)
+            missing += sum(row.cost is None for row in older)
         rows = select_period(entries, key)
-        rows = [r for r in rows if not bought or r.day >= bought]
         ledger.extend(rows)
         missing += sum(row.cost is None for row in rows)
         for (_, currency), value in sorted(totals(rows).items()):
             shares.append((len(lines), currency, value))
             lines.append(f"{label} · {amount(value, currency)}")
             amounts[currency] = amounts.get(currency, Decimal(0)) + value
+
+    if previous:
+        lines = [line for line in lines if line.endswith(" · " + unavailable)]
+        lines.append(display_date(previous, lang) + " → " + display_date(key, lang))
+        before, after = totals(baseline), totals(ledger)
+        for group in (before, after):
+            for (_, currency), value in list(group.items()):
+                pair = "total", currency
+                group[pair] = group.get(pair, Decimal(0)) + value
+        for pair in sorted(before.keys() | after.keys()):
+            kind, currency = pair
+            left, right = before.get(pair, Decimal(0)), after.get(pair, Decimal(0))
+            label = get_text("cost_total" if kind == "total" else "hist_" + kind, lang)
+            delta = number(f"{right - left:+.2f}", lang)
+            lines.append(
+                f"{label} · {amount(left, currency)} → {amount(right, currency)} ({delta})"
+            )
+        if not before and not after:
+            lines.append(get_text("report_empty", lang))
+        if missing:
+            lines.append(f"{get_text('report_incomplete', lang)} · {missing}")
+        if any(r.kind == "supply" for r in baseline + ledger):
+            lines.append(get_text("cost_note", lang))
+        return lines, ledger
 
     for index, currency, value in shares:
         if amounts[currency]:
@@ -241,6 +275,13 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     costs = args[:1] == ["costs"]
     if costs:
         args = args[1:]
+    previous = ""
+    if costs and args[:1] == ["compare"]:
+        previous = period_key(args[1:2])
+        args = args[2:]
+        if not previous or not args or len(previous) != len(args[0]) or not period_key(args):
+            await show(update, get_text("report_use", lang), lang)
+            return
     pdf = costs and args[:1] == ["pdf"]
     if pdf:
         args = args[1:]
@@ -259,7 +300,7 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             if profile:
                 title = profile.label() + " · " + title.partition(" · ")[2]
             if costs:
-                lines, ledger = await cost_lines(context, target, key, lang, profile)
+                lines, ledger = await cost_lines(context, target, key, lang, profile, previous)
                 if plot:
                     lines.extend(chart(ledger, lang, aggregate=True))
                 if pdf:

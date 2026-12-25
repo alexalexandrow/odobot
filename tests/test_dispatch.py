@@ -1296,3 +1296,23 @@ async def test_cost_chart(app: Application) -> None:
     )
     text = (await send(app, "/report costs chart 2026"))["text"]
     assert "2026-03  " + "█" * 12 + "  20.00" in text
+
+
+async def test_compare_expense_periods(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    for args in ("", "2026", "2025 2026-03", "2026-10 2026-13"):
+        assert "Use /report" in (await send(app, "/report costs compare " + args))["text"]
+    client.history.side_effect = lambda v, k: (
+        [
+            {"date": "2025-01-03", "cost": 20},
+            {"date": "2026-02-01", "cost": 30},
+            {"date": "2026-02-02", "cost": None},
+        ]
+        if k == "supply"
+        else []
+    )
+    for args in ("2025 2026", "2025-01 2026-02"):
+        text = (await send(app, "/report costs compare " + args))["text"]
+        assert "Recorded expenses · € 20.00 → € 30.00 (+10.00)" in text
+        assert "Excluded" in text
+    assert "No records" in (await send(app, "/report costs compare 2020 2021"))["text"]
