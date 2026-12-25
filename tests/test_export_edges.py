@@ -78,3 +78,11 @@ def test_pdf_category_pagination() -> None:
     for subset, pages in [(rows[:6], 2), (rows, 3)]:
         data = pdf_report(subset, 5, "", "en", ["Recorded expenses · € 5"] * 21)
         assert len(re.findall(rb"/Type\s*/Page\b", data)) == pages
+
+
+def test_pdf_currency_charts_paginate() -> None:
+    import re
+
+    rows = [entry(i, i, currency=str(i)) for i in range(7)]
+    data = pdf_report(rows, 5, "", "en", [], financial=True)
+    assert len(re.findall(rb"/Type\s*/Page\b", data)) >= 3

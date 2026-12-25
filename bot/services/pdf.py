@@ -12,7 +12,7 @@ from reportlab.pdfgen.canvas import Canvas
 from bot.i18n import get_text
 from bot.models.responses import Vehicle
 from bot.regional import display_date, number
-from bot.services.analytics import Entry, monthly, monthly_expenses
+from bot.services.analytics import Entry, monthly, monthly_expenses, totals
 
 
 def pdf_report(
@@ -100,6 +100,53 @@ def pdf_report(
             )
         y -= 25
     series = monthly_expenses(rows) if financial else {}
+    palette = ("#007D75", "#367AC1", "#D77A25", "#7755A9", "#B84465", "#508A34", "#44717D")
+    grouped = totals(rows)
+    for _, currency in series:
+        values = sorted(
+            (
+                (value, kind)
+                for (kind, unit), value in grouped.items()
+                if unit == currency and value
+            ),
+            reverse=True,
+        )
+        if not values:
+            continue
+        if y < 246:
+            page.showPage()
+            y = header()
+        total = sum(v for v, _ in values)
+        angle = 90.0
+        for i, (value, kind) in enumerate(values):
+            color = palette[i % len(palette)]
+            extent = float(value / total * 360)
+            page.setFillColor(color)
+            page.wedge(47, y - 145, 187, y - 5, angle, -extent, fill=1, stroke=0)
+            angle -= extent
+            baseline = y - 20 - i * 19
+            page.rect(214, baseline, 9, 9, fill=1, stroke=0)
+            label(232, baseline, get_text("hist_" + kind, lang), 10)
+            label(
+                550,
+                baseline,
+                number(f"{100 * value / total:.1f}", lang) + "%",
+                10,
+                navy,
+                True,
+                True,
+            )
+        page.setFillColor("#ffffff")
+        page.circle(117, y - 75, 44, fill=1, stroke=0)
+        label(
+            117 - int(pdfmetrics.stringWidth(currency, "DejaVuSans-Bold", 9) / 2),
+            y - 78,
+            currency,
+            9,
+            navy,
+            True,
+        )
+        y -= 166
     series.update(sorted(monthly(rows).items()))
     for (kind, currency), values in series.items():
         # Keep a category on one page whenever it fits on a fresh page.

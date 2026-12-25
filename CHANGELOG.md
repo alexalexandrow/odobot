@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.15.6] - 2026-12-25
+
+### Changed
+
+- Add a category doughnut chart and percentage legend per currency to financial PDFs.
+
+[Compare with 1.15.5](https://github.com/alexalexandrow/odobot/compare/v1.15.5...v1.15.6)
+
 ## [1.15.5] - 2026-12-25
 
 ### Changed
@@ -1370,7 +1378,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.5...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.6...main
+[1.15.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.6
 [1.15.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.5
 [1.15.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.4
 [1.15.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.3

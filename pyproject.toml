@@ -1,6 +1,6 @@
 [project]
 name = "odobot"
-version = "1.15.5"
+version = "1.15.6"
 license = "AGPL-3.0-only"
 description = "OdoBot — self-hosted Telegram companion for LubeLogger"
 readme = "README.md"
