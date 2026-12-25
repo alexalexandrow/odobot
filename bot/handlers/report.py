@@ -45,6 +45,7 @@ async def cost_lines(
     unavailable = get_text("cost_unavailable", lang)
     lines = []
     amounts: dict[str, Decimal] = {}
+    shares: list[tuple[int, str, Decimal]] = []
     ledger: list[Entry] = []
     missing = 0
 
@@ -77,8 +78,14 @@ async def cost_lines(
         ledger.extend(rows)
         missing += sum(row.cost is None for row in rows)
         for (_, currency), value in sorted(totals(rows).items()):
+            shares.append((len(lines), currency, value))
             lines.append(f"{label} · {amount(value, currency)}")
             amounts[currency] = amounts.get(currency, Decimal(0)) + value
+
+    for index, currency, value in shares:
+        if amounts[currency]:
+            percent = number(f"{100 * value / amounts[currency]:.1f}", lang)
+            lines[index] += f" · {percent}%"
 
     if missing:
         lines.append(f"{get_text('report_incomplete', lang)} · {number(missing, lang)}")

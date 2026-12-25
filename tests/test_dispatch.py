@@ -1273,3 +1273,17 @@ async def test_private_identity(app: Application) -> None:
     assert profile.label() in (await send(app, "/history"))["text"]
     assert profile.label() in (await send(app, "/report costs"))["text"]
     assert "AB-1234" not in str(await send(app, "/vehicle@log_bot", chat=-101))
+
+
+async def test_cost_shares_per_currency(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.side_effect = lambda v, k: [
+        {"date": "2026-03-01", "cost": value, "currency": unit}
+        for unit, value in {"fuel": [("€", 30), ("USD", 5)], "repair": [("€", 70), ("GBP", 0)]}.get(
+            k, []
+        )
+    ]
+    text = (await send(app, "/report costs 2026"))["text"]
+    assert "Fuel · € 30.00 · 30.0%" in text
+    assert "Fuel · USD 5.00 · 100.0%" in text
+    assert "Repairs · GBP 0.00 ·" not in text

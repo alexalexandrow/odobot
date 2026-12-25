@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.15.3] - 2026-12-25
+
+### Changed
+
+- Show category shares within each currency, excluding the purchase price and avoiding undefined shares for zero totals.
+
+[Compare with 1.15.2](https://github.com/alexalexandrow/odobot/compare/v1.15.2...v1.15.3)
+
 ## [1.15.2] - 2026-12-25
 
 ### Changed
@@ -1346,7 +1354,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.2...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.3...main
+[1.15.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.3
 [1.15.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.2
 [1.15.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.1
 [1.15.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.0
