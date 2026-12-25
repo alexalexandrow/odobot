@@ -1,5 +1,19 @@
 # Pre-submission checks
 
+## Financial reports · 1.15.0
+
+On 2026-12-25 the [release workflow](https://github.com/alexalexandrow/odobot/actions/runs/51817053927)
+passed. Independent checks verified the signed index, both aliases and all
+seven asset checksums. The financial reports were exercised with synthetic
+data. Check a known vehicle against the installed LubeLogger API before
+relying on category coverage or mileage estimates.
+
+The post-release review found no open PRs and one moderate Dependabot alert.
+ReportLab depends on Pillow 13.0.0. [GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
+affects ImageMath. No direct ImageMath calls were found in OdoBot or the
+installed ReportLab sources. No patched version was available at review time.
+Keep the alert open and retest both PDF commands on the next patched release.
+
 ## Container verification · 1.14.4
 
 On 2026-12-21 the [release run](https://github.com/alexalexandrow/odobot/actions/runs/50847827852)

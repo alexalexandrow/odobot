@@ -50,12 +50,12 @@ database in WAL mode. The database never touches the user's dataset.
 
 Starting with v1.14.2, Cosign signs the multi-platform GHCR index. Verify
 the exact version and workflow identity before pulling by digest. This example
-uses the v1.14.4 index and Cosign 3.1.5.
+uses the v1.15.0 index and Cosign 3.1.5.
 
 ```bash
 repo=alexalexandrow/odobot
-tag=v1.14.4
-digest=sha256:fbdb0fd11d6fda84e7e40848e0ff1381541420e3de5843cbeaf98293d377cf17
+tag=v1.15.0
+digest=sha256:4f94c5909896b78fea87ebf5c143d8c772fe339291d1c40605ef4a38e860185d
 cosign verify \
   --certificate-identity "https://github.com/$repo/.github/workflows/release.yml@refs/tags/$tag" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
@@ -67,10 +67,10 @@ GitHub downloads have a separate checksum list. In a fresh directory, download
 all assets and verify them before loading a tarball or inspecting an inventory.
 
 ```bash
-gh release download v1.14.4 -R alexalexandrow/odobot
+gh release download v1.15.0 -R alexalexandrow/odobot
 sha256sum --strict -c SHA256SUMS
 jq -r '.metadata.component.name, (.components[] | select(.name == "sqlite-libs") | .purl)' \
-  odobot-v1.14.4-linux-*.cdx.json
+  odobot-v1.15.0-linux-*.cdx.json
 ```
 
 Each CycloneDX file names the scanned platform digest. Trivy inventories

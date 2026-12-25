@@ -96,7 +96,8 @@ a draft and `/queue` to check delivery.
 
 Review the [environment variables and defaults](docs/configuration.md#environment-variables)
 and [group access rules](docs/configuration.md#family-and-vehicle-access).
-Send [`/report costs`](docs/commands.md#vehicle-expenses) privately for spending by category and the vehicle purchase price.
+Send [`/report costs`](docs/commands.md#vehicle-expenses) privately for spending by category, purchase price, monthly averages and running costs per kilometre.
+Use [`/report costs pdf`](docs/commands.md#financial-pdf) for a PDF with monthly charts.
 
 Use `/lang` for replies, reports and buttons in [eight languages](docs/localization.md).
 

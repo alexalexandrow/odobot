@@ -110,6 +110,38 @@ unavailable and invalid rows are counted separately. Empty categories are
 omitted. A supply already included in a repair bill may appear twice.
 Plans and reminders are excluded.
 
+#### Monthly averages and distance
+
+Running costs exclude the purchase. Each currency has its own total.
+The number in parentheses after a monthly label is the divisor in months.
+
+- All dates use calendar months from the earlier of the first matching
+  entry and the profile purchase date through the current month. An absent
+  or unreadable ISO purchase date falls back to the first entry.
+- A past year uses 12 months. The current year includes January through
+  the current month. A monthly selection uses one month. Months without
+  expenses count, including partial months.
+- The all-time ownership average includes the purchase price once in the
+  configured currency. It does not account for resale or depreciation.
+- Cost per kilometre divides recorded running costs by the change between
+  the first and last available readings in the period. The report combines
+  expense and odometer readings, converting miles at 1.609344 km per mile.
+  Mixed or unsupported units, a reset or no positive change give no rate.
+  Sparse readings may cover only part of the period.
+
+For example, €120 in expenses over three months and 600 km gives €40 per
+month and €0.200 per km. With a €900 purchase the ownership average is €340
+per month.
+
+#### Financial PDF
+
+Send `/report costs pdf` for all dates, `/report costs pdf 2026` for a year
+or `/report costs pdf 2026-03` for a month. The bot creates the PDF in memory
+for one permitted vehicle and sends it as protected content in the private
+chat. The summary uses the same calculations as the text report. Monthly
+bars use separate scales for each category and currency. The existing
+`/export pdf` remains a fuel and maintenance report.
+
 ### Fuel and maintenance
 
 Use `/report 2026-03` for March or `/report 2026` for a calendar year.
