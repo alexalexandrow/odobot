@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.15.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.7).**
+**Released through [v1.15.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.8).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -481,6 +481,8 @@ monthly ownership averages, running costs per kilometre and private PDF reports.
 - [1.15.6](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.6) Add a category doughnut chart and percentage legend per currency to financial PDFs.
 
 - [1.15.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.7) Compare recorded expenses by category and currency for two months or two years from a single set of records.
+
+- [1.15.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.15.8) Show running costs with and without fuel, monthly and per kilometre. Compact PDF summaries and label both odometer readings.
 
 ## v2.0.x · TrueNAS Community catalog
 

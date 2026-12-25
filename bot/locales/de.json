@@ -1,4 +1,8 @@
 {
+  "odo_last": "Letzter Stand",
+  "odo_first": "Erster Stand",
+  "no_fuel_month": "Monatlich ohne Kraftstoff",
+  "no_fuel": "Ohne Kraftstoff",
   "odo_invalid": "Zählerstand, Einheit und Rücksetzung prüfen",
   "odo_estimate": "Geschätzte Strecke",
   "purchased": "Gekauft",

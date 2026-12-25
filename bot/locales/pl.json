@@ -1,4 +1,8 @@
 {
+  "odo_last": "Ostatni odczyt",
+  "odo_first": "Pierwszy odczyt",
+  "no_fuel_month": "Miesięcznie bez paliwa",
+  "no_fuel": "Bez paliwa",
   "odo_invalid": "Sprawdź odczyty, jednostki i reset",
   "odo_estimate": "Szacowany przebieg",
   "purchased": "Data zakupu",

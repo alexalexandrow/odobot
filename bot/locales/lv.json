@@ -1,4 +1,8 @@
 {
+  "odo_last": "Pēdējais rādījums",
+  "odo_first": "Sākuma rādījums",
+  "no_fuel_month": "Mēnesī bez degvielas",
+  "no_fuel": "Bez degvielas",
   "odo_invalid": "Pārbaudiet rādījumus, vienības un atiestatīšanu",
   "odo_estimate": "Aptuvens nobraukums",
   "purchased": "Iegāde",

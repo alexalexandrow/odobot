@@ -1316,3 +1316,17 @@ async def test_compare_expense_periods(app: Application) -> None:
         assert "Recorded expenses · € 20.00 → € 30.00 (+10.00)" in text
         assert "Excluded" in text
     assert "No records" in (await send(app, "/report costs compare 2020 2021"))["text"]
+
+
+async def test_nonfuel_costs(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.side_effect = lambda v, k: {
+        "odo": [{"date": "2026-03-01", "odometer": 100}, {"date": "2026-03-28", "odometer": 300}],
+        "fuel": [{"date": "2026-03-02", "cost": 40}],
+        "tax": [{"date": "2026-03-02", "cost": 60}],
+    }.get(k, [])
+    text = (await send(app, "/report costs 2026-03"))["text"]
+    assert "Excluding fuel · € 60.00" in text
+    assert "Monthly excluding fuel · € 60.00" in text
+    assert "Excluding fuel / km · € 0.300" in text
+    assert "Running costs per km (200.0 km) · € 0.500" in text

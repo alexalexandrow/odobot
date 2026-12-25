@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.15.8] - 2026-12-25
+
+### Changed
+
+- Show running costs with and without fuel, monthly and per kilometre. Compact PDF summaries and label both odometer readings.
+
+[Compare with 1.15.7](https://github.com/alexalexandrow/odobot/compare/v1.15.7...v1.15.8)
+
 ## [1.15.7] - 2026-12-25
 
 ### Changed
@@ -1386,7 +1394,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.7...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.8...main
+[1.15.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.8
 [1.15.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.7
 [1.15.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.6
 [1.15.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.5

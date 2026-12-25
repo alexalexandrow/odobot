@@ -126,6 +126,8 @@ async def cost_lines(
         lines.append(f"{get_text('report_incomplete', lang)} · {number(missing, lang)}")
     if not lines:
         lines.append(get_text("report_empty", lang))
+    if amounts:
+        lines.append("")
     for currency, value in sorted(amounts.items()):
         lines.append(f"{get_text('cost_total', lang)} · {amount(value, currency)}")
 
@@ -160,16 +162,19 @@ async def cost_lines(
         odometers.sort(key=lambda r: (r.day, r.mileage))
         distance = travelled_km(odometers)
         if odometers:
+            lines.append("")
             first, last = odometers[0], odometers[-1]
-            for reading in (first, last):
+            for key_name, reading in (("odo_first", first), ("odo_last", last)):
+                caption = get_text(key_name, lang)
                 lines.append(
-                    f"{display_date(reading.day, lang)} · "
+                    f"{caption} ({display_date(reading.day, lang)}) · "
                     f"{number(reading.mileage, lang)} {reading.units.distance}"
                 )
             if not distance:
                 lines.append(get_text("odo_invalid", lang))
             elif not key and first.day != bought:
                 lines.append(get_text("odo_estimate", lang))
+        lines.append("")
         months = expense_months(
             key,
             purchase_date,
@@ -179,7 +184,14 @@ async def cost_lines(
         if combined:
             ownership = amount(combined / months, units.currency)
             lines.append(f"{get_text('cost_owner', lang)} ({months}) · {ownership}")
+        categories = totals(ledger)
         for currency, value in sorted(amounts.items()):
+            fuel = categories.get(("fuel", currency))
+            nonfuel = value - fuel if fuel is not None else None
+            if nonfuel is not None:
+                lines.append(f"{get_text('no_fuel', lang)} · {amount(nonfuel, currency)}")
+                per_month = amount(nonfuel / months, currency)
+                lines.append(f"{get_text('no_fuel_month', lang)} · {per_month}")
             average = amount(value / months, currency)
             lines.append(f"{get_text('cost_month', lang)} ({months}) · {average}")
             rate = (
@@ -190,9 +202,9 @@ async def cost_lines(
             km = f" ({number(f'{distance:.1f}', lang)} km)" if distance else ""
             lines.append(f"{get_text('cost_distance', lang, unit='km')}{km} · {rate}")
             if distance:
-                fuel = totals(ledger).get(("fuel", currency))
                 for label, total in (
                     ("hist_fuel", fuel),
+                    ("no_fuel", nonfuel),
                     ("cost_combined", combined if currency == units.currency else None),
                 ):
                     if total is not None:

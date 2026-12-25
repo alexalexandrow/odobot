@@ -86,7 +86,7 @@ def pdf_report(
         strong = key in {get_text("cost_total", lang), get_text("cost_combined", lang)}
         if separator:
             page.setFillColor("#CEF4EB" if strong else "#F1F6FA")
-            page.roundRect(40, y - 7, 515, 23, 3, stroke=0, fill=1)
+            page.roundRect(40, y - 6, 515, 18 if financial else 23, 3, stroke=0, fill=1)
             for x, text, width, right in ((49, key, 275, False), (546, value, 212, True)):
                 size = min(11, width / max(1, pdfmetrics.stringWidth(text, "DejaVuSans-Bold", 1)))
                 label(x, y, text, size, teal if strong else navy, strong or right, right)
@@ -98,7 +98,7 @@ def pdf_report(
                 min(10, 510 / max(1, pdfmetrics.stringWidth(line, "DejaVuSans", 1))),
                 muted,
             )
-        y -= 25
+        y -= 20 if financial else 25
     series = monthly_expenses(rows) if financial else {}
     palette = ("#007D75", "#367AC1", "#D77A25", "#7755A9", "#B84465", "#508A34", "#44717D")
     grouped = totals(rows)

@@ -1,4 +1,8 @@
 {
+  "odo_last": "Dernier relevé",
+  "odo_first": "Premier relevé",
+  "no_fuel_month": "Par mois hors carburant",
+  "no_fuel": "Hors carburant",
   "odo_invalid": "Vérifiez relevés, unités et remises à zéro",
   "odo_estimate": "Distance estimée",
   "purchased": "Achat",

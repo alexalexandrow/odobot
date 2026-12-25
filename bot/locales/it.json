@@ -1,4 +1,8 @@
 {
+  "odo_last": "Lettura finale",
+  "odo_first": "Lettura iniziale",
+  "no_fuel_month": "Al mese senza carburante",
+  "no_fuel": "Senza carburante",
   "odo_invalid": "Verifica letture, unità e azzeramenti",
   "odo_estimate": "Distanza stimata",
   "purchased": "Acquisto",

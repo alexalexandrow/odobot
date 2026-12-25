@@ -1,4 +1,8 @@
 {
+  "odo_last": "Last reading",
+  "odo_first": "First reading",
+  "no_fuel_month": "Monthly excluding fuel",
+  "no_fuel": "Excluding fuel",
   "odo_invalid": "Check readings, units or meter reset",
   "odo_estimate": "Estimated distance",
   "purchased": "Purchased",
