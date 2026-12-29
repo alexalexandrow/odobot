@@ -18,7 +18,7 @@ See the [catalog media](media/README.md) for the icon and sample conversations.
 | --- | --- |
 | [app.yaml](ix-dev/community/odobot/app.yaml) | Application version, library hash, identity and catalog metadata |
 | [item.yaml](ix-dev/community/odobot/item.yaml) | Listing generated from the application metadata |
-| [ix_values.yaml](ix-dev/community/odobot/ix_values.yaml) | Pinned OdoBot and permissions helper images |
+| [ix_values.yaml](ix-dev/community/odobot/ix_values.yaml) | Pinned bot v1.15.11 and permissions helper images |
 | [questions.yaml](ix-dev/community/odobot/questions.yaml) | Settings form, private fields, authentication choices and storage |
 | [Compose template](ix-dev/community/odobot/templates/docker-compose.yaml) | TrueNAS rendering rules for production and offline tests |
 
