@@ -15,8 +15,9 @@ The [catalog draft](../catalog/README.md) passed validation against
 [TrueNAS Apps Library 2.3.25](https://github.com/truenas/apps/tree/ea58925909e6a2002c47a851106aeec441365568/library/2.3.25).
 Eight Compose configurations passed and 21 invalid inputs were rejected.
 The release workflow tested the candidate image on disposable storage.
-The draft still pins v1.13.11 for local rendering. A live installation
-on TrueNAS and catalog submission remain pending.
+After publication, the draft was updated to pin the v1.15.11 image index
+for local rendering. A live installation on TrueNAS and catalog submission
+remain pending.
 
 Both Dependabot updates were merged. No open PRs remained after release.
 The [Pillow alert](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
@@ -92,7 +93,7 @@ On 2026-12-16 the release preparation checks covered the following areas.
 | --- | --- | --- |
 | User guidance | The [index](README.md) covers every tracked guide. CI compares the command list, eight languages and environment table with the application. | Recheck after changes to entry points or settings. |
 | Restore | A stopped synthetic SQLite profile survived archive, checksum, extraction and fingerprint comparison. Both legacy writer round trips passed. | Test the actual NAS identity and inherited ACLs on a disposable clone. |
-| Catalog | The [draft](../catalog/README.md) pins the 1.13.11 image index. The pinned and upstream runs used [revision 3ffc586](https://github.com/truenas/apps/tree/3ffc586bfd73609277b4b63fa2ebf369ce41cb5b) and library 2.3.23. Each validated eight Compose files and rejected 21 invalid inputs. | Refresh the index for 2.0.0, then repeat validation and [live acceptance](nas-acceptance.md). |
+| Catalog | At the time of this audit, the [draft](../catalog/README.md) pinned the 1.13.11 image index. The pinned and upstream runs used [revision 3ffc586](https://github.com/truenas/apps/tree/3ffc586bfd73609277b4b63fa2ebf369ce41cb5b) and library 2.3.23. Each validated eight Compose files and rejected 21 invalid inputs. | Refresh the index for 2.0.0, then repeat validation and [live acceptance](nas-acceptance.md). |
 | Distribution | [Release checks](testing.md#release-evidence) cover the bot. Image archives and checksums are verified in the tag workflow. | Record the submission build and its publication links. |
 
 **Submission is pending.** The current public deployment path is

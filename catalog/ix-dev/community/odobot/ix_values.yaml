@@ -1,7 +1,7 @@
 images:
   image:
     repository: ghcr.io/alexalexandrow/odobot
-    tag: "v1.13.11@sha256:14baeb0cdf9538efcafe25d225ad5cd1a5e0ac9f9be64ac5044db49fb6fe2fd5"
+    tag: "v1.15.11@sha256:4bfd66286a684dcfee79b8ef37d3a25224a5d5cf3d129fdb076407b3cfc3d18c"
   container_utils_image:
     repository: ghcr.io/truenas/containers/container-utils
     tag: "1.1.2@sha256:6ddfdc314af9d18cfacb836ad266ef0ed91fecaa3686b20be72e464972860c08"
