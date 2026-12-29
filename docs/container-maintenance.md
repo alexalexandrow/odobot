@@ -55,7 +55,7 @@ uses the v1.15.10 index and Cosign 3.1.5.
 ```bash
 repo=alexalexandrow/odobot
 tag=v1.15.10
-digest=sha256:sha256:sha256:32c14d77dd3e6d812c7dd880ca8067b2faf8501f011ca7bbcc0a12d10b7a0ec1
+digest=sha256:32c14d77dd3e6d812c7dd880ca8067b2faf8501f011ca7bbcc0a12d10b7a0ec1
 cosign verify \
   --certificate-identity "https://github.com/$repo/.github/workflows/release.yml@refs/tags/$tag" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \

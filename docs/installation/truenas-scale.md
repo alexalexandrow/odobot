@@ -87,7 +87,7 @@ when switching policies.
 
 | Image | What happens when a new release ships |
 | --- | --- |
-| `ghcr.io/alexalexandrow/odobot:v1.15.10` | Stays on this release. Edit the tag to change versions. |
+| `ghcr.io/alexalexandrow/odobot:v1.15.11` | Stays on this release. Edit the tag to change versions. |
 | `ghcr.io/alexalexandrow/odobot:v1` | Tracks stable 1.x releases. Use this to stay on v1 when v2 ships. |
 | `ghcr.io/alexalexandrow/odobot:latest` | Tracks the newest stable release, including a future major version. |
 

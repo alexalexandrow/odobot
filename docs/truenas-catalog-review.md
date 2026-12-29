@@ -117,7 +117,7 @@ that this bot can write SQLite.
 Use `ix_volume` for fresh installations and allow an existing host path.
 Keep `/data/bot.db` and the writable `/tmp` mount explicit. Default to
 568:568 for new datasets and support 10001:10001 for migration.
-The [permissions helper](https://github.com/truenas/apps/blob/master/library/2.3.23/deps_perms.py)
+The [permissions helper](https://github.com/truenas/apps/blob/ea58925909e6a2002c47a851106aeec441365568/library/2.3.25/deps_perms.py)
 can change ownership in check mode. It can also skip host paths when ACLs
 are enabled or automatic permissions are off. Do not assume it repairs
 existing SQLite files or recursively change a shared dataset.

@@ -8,6 +8,20 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.15.11] - 2026-12-29
+
+### Changed
+
+- Update ReportLab to 5.2.0 for PDF reports ([#9](https://github.com/alexalexandrow/odobot/pull/9)) and Hypothesis to 6.179.0 for tests ([#8](https://github.com/alexalexandrow/odobot/pull/8)).
+- Validate the TrueNAS Community draft against Apps Library 2.3.25.
+
+### Fixed
+
+- Link to the TrueNAS permissions helper at the tested revision so the reference survives library updates.
+- Remove repeated digest prefixes from the container signature verification example.
+
+[Compare with 1.15.10](https://github.com/alexalexandrow/odobot/compare/v1.15.10...v1.15.11)
+
 ## [1.15.10] - 2026-12-25
 
 ### Changed
@@ -1410,7 +1424,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.10...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.15.11...main
+[1.15.11]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.11
 [1.15.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.10
 [1.15.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.9
 [1.15.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.15.8
