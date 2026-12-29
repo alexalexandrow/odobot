@@ -1,5 +1,28 @@
 # Pre-submission checks
 
+## PDF reports and TrueNAS catalog validation · 1.15.11
+
+On 2026-12-29 the [release workflow](https://github.com/alexalexandrow/odobot/actions/runs/52548982895)
+verified the signed image index and all seven public asset checksums.
+The GHCR tags `v1.15.11`, `v1` and `latest` resolved to the
+[same index](container-maintenance.md#verify-a-release) at publication.
+Offline runs on AMD64 and emulated ARM64 reported OdoBot v1.15.11 and
+ReportLab 5.2.0. Two synthetic PDFs per language covered all eight
+languages. Text extraction confirmed the test vehicle, plate, currency,
+translated fuel label and percentages in financial reports.
+
+The [catalog draft](../catalog/README.md) passed validation against
+[TrueNAS Apps Library 2.3.25](https://github.com/truenas/apps/tree/ea58925909e6a2002c47a851106aeec441365568/library/2.3.25).
+Eight Compose configurations passed and 21 invalid inputs were rejected.
+The release workflow tested the candidate image on disposable storage.
+The draft still pins v1.13.11 for local rendering. A live installation
+on TrueNAS and catalog submission remain pending.
+
+Both Dependabot updates were merged. No open PRs remained after release.
+The [Pillow alert](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
+remained open at moderate severity. PyPI still listed 13.0.0 as the latest
+release. Retest both PDF commands when a fix is available.
+
 ## TrueNAS Custom App updates · 1.15.10
 
 On 2026-12-25 the [release run](https://github.com/alexalexandrow/odobot/actions/runs/51843675612)
